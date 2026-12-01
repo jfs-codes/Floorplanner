@@ -2,15 +2,15 @@ import { Router } from "express";
 
 const router = Router();
 
-router.post("/api/rooms", (req, res) => {
+router.post("/api/projects/:id/rooms", (req, res) => {
   res.send();
 });
 
-router.patch("/api/rooms/:id", (req, res) => {
+router.patch("/api/projects/:id/rooms/:id", (req, res) => {
   res.send();
 });
 
-router.delete("/api/rooms/:id", (req, res) => {
+router.delete("/api/projects/:id/rooms/:id", (req, res) => {
   res.send();
 });
 
