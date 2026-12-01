@@ -294,3 +294,15 @@ code {
     border-right-color: var(--border);
   }
 }
+
+.button {
+  background-color: aliceblue;
+  border: 0.1rem solid steelblue;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: steelblue;
+}

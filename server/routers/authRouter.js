@@ -8,7 +8,7 @@ const router = Router();
 
 const saltRounds = 10;
 
-router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
+router.get("/api/auth/session", isLoggedIn, (req, res) => {
   const user = db
     .prepare("SELECT id, email FROM users WHERE id = ?;")
     .get(req.session.userId);

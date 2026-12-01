@@ -29,7 +29,7 @@
     <input
       type="email"
       id="signup-email"
-      placeholder="john@email.com"
+      placeholder="example@example.com"
       bind:value={email}
     />
 
