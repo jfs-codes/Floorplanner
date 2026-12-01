@@ -43,11 +43,15 @@ router.patch("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
     .prepare("UPDATE projects SET title = ? WHERE id = ?;")
     .run(newTitle, req.params.id);
 
-    res.send({ data: result });
+  res.send({ data: result });
 });
 
 router.delete("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
-  res.send();
+  const result = db
+    .prepare("DELETE FROM projects WHERE id = ?;")
+    .run(req.params.id);
+
+  res.send({ data: result });
 });
 
 export default router;
