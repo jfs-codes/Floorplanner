@@ -35,7 +35,15 @@ router.post("/api/projects", isLoggedIn, (req, res) => {
 });
 
 router.patch("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
-  res.send();
+  const { title } = req.body;
+
+  const newTitle = title || req.project.title;
+
+  const result = db
+    .prepare("UPDATE projects SET title = ? WHERE id = ?;")
+    .run(newTitle, req.params.id);
+
+    res.send({ data: result });
 });
 
 router.delete("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {

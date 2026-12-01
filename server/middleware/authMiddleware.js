@@ -10,7 +10,7 @@ export function isLoggedIn(req, res, next) {
 
 export function isProjectOwner(req, res, next) {
   const project = db
-    .prepare("SELECT * FROM projects WHERE = id = ? AND owner_id = ?;")
+    .prepare("SELECT * FROM projects WHERE id = ? AND owner_id = ?;")
     .get(req.params.id, req.session.userId);
 
     if (!project) {
