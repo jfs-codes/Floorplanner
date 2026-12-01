@@ -1,9 +1,9 @@
 <script>
-    import "../../assets/css/auth.css";
-    import Login from "../../components/Login/Login.svelte";
-    import Signup from "../../components/Signup/Signup.svelte";
+  import "../../assets/css/auth.css";
+  import Login from "../../components/Login/Login.svelte";
+  import Signup from "../../components/Signup/Signup.svelte";
 
-    let flipped = $state(false);
+  let flipped = $state(false);
 </script>
 
 <div class="auth-container">
