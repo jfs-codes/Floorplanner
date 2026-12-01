@@ -25,11 +25,11 @@ router.post("/api/auth/signup", async (req, res) => {
       .send({ errorMessage: "You must enter both e-mail and password" });
   }
 
-  const existingUger = db
+  const existingUser = db
     .prepare("SELECT * FROM users WHERE email = ?;")
     .get(email);
 
-  if (existingUger) {
+  if (existingUser) {
     return res
       .status(400)
       .send({ errorMessage: "Email is already registered" });
@@ -39,7 +39,7 @@ router.post("/api/auth/signup", async (req, res) => {
 
   db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(
     email,
-    password,
+    passwordHash,
   );
 
   try {
