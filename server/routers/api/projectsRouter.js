@@ -1,6 +1,6 @@
 import { Router } from "express";
-import db from '../../database/connection.js';
-import { isLoggedIn } from "../../middleware/authMiddleware.js";
+import db from "../../database/connection.js";
+import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
@@ -12,19 +12,33 @@ router.get("/api/projects", isLoggedIn, (req, res) => {
   res.send({ data: projects });
 });
 
-router.get("/api/projects/:id", (req, res) => {
+router.get("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
+  res.send({ data: req.project });
+});
+
+router.post("/api/projects", isLoggedIn, (req, res) => {
+  const { title } = req.body;
+
+  let result;
+
+  if (title) {
+    result = db
+      .prepare("INSERT INTO projects (owner_id, title) VALUES (?, ?);")
+      .run(req.session.userId, title);
+  } else {
+    result = db
+      .prepare("INSERT INTO projects (owner_id) VALUES (?);")
+      .run(req.session.userId);
+  }
+
+  res.send({ data: result });
+});
+
+router.patch("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
   res.send();
 });
 
-router.post("/api/projects", (req, res) => {
-  res.send();
-});
-
-router.patch("/api/projects/:id", (req, res) => {
-  res.send();
-});
-
-router.delete("/api/projects/:id", (req, res) => {
+router.delete("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
   res.send();
 });
 
