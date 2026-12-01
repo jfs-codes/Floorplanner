@@ -1,0 +1,58 @@
+.auth-container {
+  perspective: 60rem;
+  max-width: 25rem;
+  margin: 2rem auto;
+}
+
+.auth-card {
+  position: relative;
+  height: 25rem;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.auth-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.auth-side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background-color: lightblue;
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.auth-side-signup {
+  transform: rotateY(180deg);
+}
+
+.auth-side h2 {
+  text-align: center;
+}
+
+.auth-side fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-side input {
+  padding: 0.3rem;
+}
+
+.flip-button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  display: block;
+  margin: 1rem auto 0;
+}

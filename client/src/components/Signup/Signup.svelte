@@ -1,0 +1,50 @@
+<script>
+  import toast from "svelte-french-toast";
+  import { fetchPost } from "../../util/fetch.js";
+
+  const { onFlip } = $props();
+
+  let email = $state("");
+  let password = $state("");
+
+  async function signup(event) {
+    event.preventDefault();
+
+    const result = await fetchPost("/api/auth/signup", { email, password });
+
+    if (result.data) {
+      toast.success("Account created successfully");
+      onFlip();
+    } else {
+      toast.error(result.errorMessage);
+    }
+  }
+</script>
+
+<form onsubmit={signup}>
+  <h2>Sign up</h2>
+
+  <fieldset>
+    <label for="signup-email">E-mail</label>
+    <input
+      type="email"
+      id="signup-email"
+      placeholder="john@email.com"
+      bind:value={email}
+    />
+
+    <label for="signup-password">Password</label>
+    <input
+      type="password"
+      id="signup-password"
+      placeholder="********"
+      bind:value={password}
+    />
+
+    <button class="button">Sign up</button>
+  </fieldset>
+
+  <button type="button" class="flip-button" onclick={onFlip}
+    >Already have an account? Log in</button
+  >
+</form>
