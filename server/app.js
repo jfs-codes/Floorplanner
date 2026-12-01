@@ -1,24 +1,32 @@
+import "dotenv/config";
 import express from "express";
+import cors from "cors";
+import session from "express-session";
+import authRouter from "./routers/authRouter.js";
 
 const app = express();
 
-app.use(express.static("public"));
+app.use(express.json());
 
-app.use(express.urlencoded());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
-import authRouter from "./routers/authRouter.js";
-import pagesRouter from "./routers/pagesRouter.js";
-import projectsRouter from "./routers/api/projectsRouter.js";
-import roomsRouter from "./routers/api/roomsRouter.js";
-import furnitureRouter from "./routers/api/furnitureRouter.js";
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { secure: false },
+  }),
+);
 
 app.use(authRouter);
-app.use(pagesRouter);
-app.use(projectsRouter);
-app.use(roomsRouter);
-app.use(furnitureRouter);
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, (error) => {
   if (error) {
