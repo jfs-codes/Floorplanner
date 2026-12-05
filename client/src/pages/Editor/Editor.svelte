@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { navigate } from "svelte-routing";
   import { fetchGet } from "../../util/fetch.js";
+  import ProjectList from "../../components/ProjectList/ProjectList.svelte";
 
   const { projectId } = $props();
 
@@ -24,4 +25,5 @@
 
 {#if isLoggedIn}
     <h2>My Projects</h2>
+    <ProjectList />
 {/if}
