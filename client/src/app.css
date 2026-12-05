@@ -296,13 +296,13 @@ code {
 }
 
 .button {
-  background-color: aliceblue;
-  border: 0.1rem solid steelblue;
+  background-color: #6d9c91;
+  border: 0.1rem solid #557d74;
   border-radius: 0.5rem;
   padding: 0.6rem;
   cursor: pointer;
 }
 
 .button:hover {
-  background-color: steelblue;
+  background-color: #557d74;
 }
