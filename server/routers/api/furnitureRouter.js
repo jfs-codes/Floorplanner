@@ -39,8 +39,23 @@ router.post("/api/projects/:projectId/furniture", (req, res) => {
 });
 
 router.patch("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInProject, (req, res) => {
-  
-  res.send();
+  const { title, color, length, width, x_position, y_position, rotation } = req.body || {};
+
+  const newTitle = title || req.furniture.title;
+  const newColor = color || req.furniture.color;
+  const newLength = length || req.furniture.length;
+  const newWidth = width || req.furniture.width;
+  const newXPosition = x_position ?? req.furniture.x_position;
+  const newYPosition = y_position ?? req.furniture.y_position;
+  const newRotation = rotation ?? req.furniture.rotation;
+
+  db.prepare(
+    "UPDATE furniture SET title = ?, color = ?, length = ?, width = ?, x_position = ?, y_position = ?, rotation = ? WHERE id = ?;",
+  ).run(newTitle, newColor, newLength, newWidth, newXPosition, newYPosition, newRotation, req.params.furnitureId);
+
+  const furniture = db.prepare("SELECT * FROM furniture WHERE id = ?;").get(req.params.furnitureId);
+
+  res.send({ data: furniture });
 });
 
 router.delete("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInProject, (req, res) => {
