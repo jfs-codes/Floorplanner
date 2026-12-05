@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { fetchGet } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
+  import Floorplan from "../../components/Floorplan/Floorplan.svelte";
 
   const { projectId } = $props();
 
@@ -34,8 +35,4 @@
   <ProjectList />
 {/if}
 
-<ul>
-  {#each rooms as room (room.id)}
-    <li>{room.title} ({room.width} x {room.length} cm)</li>
-  {/each}
-</ul>
+<Floorplan rooms={rooms} />

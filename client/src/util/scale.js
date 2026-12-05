@@ -1,1 +1,1 @@
-export const SCALE = 0.5;
+export const SCALE = 0.85;
