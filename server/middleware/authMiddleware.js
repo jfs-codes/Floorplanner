@@ -20,3 +20,16 @@ export function isProjectOwner(req, res, next) {
   req.project = foundProject;
   next();
 }
+
+export function isRoomInProject(req, res, next) {
+  const foundRoom = db
+    .prepare("SELECT * FROM rooms WHERE id = ? AND project_id = ?;")
+    .get(req.params.roomId, req.params.projectId);
+
+  if (!foundRoom) {
+    return res.status(404).send({ errorMessage: "Room not found" });
+  }
+
+  req.room = foundRoom;
+  next();
+}
