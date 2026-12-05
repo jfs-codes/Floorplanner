@@ -5,68 +5,43 @@ import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
 const router = Router();
 
 router.get("/api/projects", isLoggedIn, (req, res) => {
-  const projects = db
-    .prepare("SELECT * FROM projects WHERE owner_id = ?;")
-    .all(req.session.userId);
+  const projects = db.prepare("SELECT * FROM projects WHERE owner_id = ?;").all(req.session.userId);
 
   res.send({ data: projects });
 });
 
-router.get(
-  "/api/projects/:projectId",
-  isLoggedIn,
-  isProjectOwner,
-  (req, res) => {
-    res.send({ data: req.project });
-  },
-);
+router.get("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+  res.send({ data: req.project });
+});
 
 router.post("/api/projects", isLoggedIn, (req, res) => {
-  const { title } = req.body;
+  const { title } = req.body || {};
 
   let result;
 
   if (title) {
-    result = db
-      .prepare("INSERT INTO projects (owner_id, title) VALUES (?, ?);")
-      .run(req.session.userId, title);
+    result = db.prepare("INSERT INTO projects (owner_id, title) VALUES (?, ?);").run(req.session.userId, title);
   } else {
-    result = db
-      .prepare("INSERT INTO projects (owner_id) VALUES (?);")
-      .run(req.session.userId);
+    result = db.prepare("INSERT INTO projects (owner_id) VALUES (?);").run(req.session.userId);
   }
 
   res.send({ data: result });
 });
 
-router.patch(
-  "/api/projects/:projectId",
-  isLoggedIn,
-  isProjectOwner,
-  (req, res) => {
-    const { title } = req.body;
+router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+  const { title } = req.body || {};
 
-    const newTitle = title || req.project.title;
+  const newTitle = title || req.project.title;
 
-    const result = db
-      .prepare("UPDATE projects SET title = ? WHERE id = ?;")
-      .run(newTitle, req.params.projectId);
+  const result = db.prepare("UPDATE projects SET title = ? WHERE id = ?;").run(newTitle, req.params.projectId);
 
-    res.send({ data: result });
-  },
-);
+  res.send({ data: result });
+});
 
-router.delete(
-  "/api/projects/:projectId",
-  isLoggedIn,
-  isProjectOwner,
-  (req, res) => {
-    const result = db
-      .prepare("DELETE FROM projects WHERE id = ?;")
-      .run(req.params.projectId);
+router.delete("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+  const result = db.prepare("DELETE FROM projects WHERE id = ?;").run(req.params.projectId);
 
-    res.send({ data: result });
-  },
-);
+  res.send({ data: result });
+});
 
 export default router;

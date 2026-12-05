@@ -20,17 +20,17 @@ db.exec(`
 
     CREATE TABLE IF NOT EXISTS projects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT DEFAULT 'Untitled project',
+    title TEXT NOT NULL DEFAULT 'Untitled project',
     owner_id INTEGER NOT NULL, 
     FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS rooms (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT DEFAULT 'Untitled room',
-    length REAL NOT NULL,
-    width REAL NOT NULL,
-    color TEXT DEFAULT '#a3b18a',
+    title TEXT NOT NULL DEFAULT 'Untitled room',
+    color TEXT NOT NULL DEFAULT '#a3b18a',
+    length REAL NOT NULL DEFAULT 400,
+    width REAL NOT NULL DEFAULT 300,
     x_position REAL NOT NULL,
     y_position REAL NOT NULL,
     project_id INTEGER NOT NULL,
@@ -39,10 +39,10 @@ db.exec(`
 
     CREATE TABLE IF NOT EXISTS furniture (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT DEFAULT 'Untitled furniture',
+    title TEXT NOT NULL DEFAULT 'Untitled furniture',
+    color TEXT NOT NULL DEFAULT '#a3b18a',
     length REAL NOT NULL,
     width REAL NOT NULL,
-    color TEXT DEFAULT '#a3b18a',
     x_position REAL NOT NULL,
     y_position REAL NOT NULL,
     rotation INTEGER NOT NULL DEFAULT 0,
@@ -52,10 +52,10 @@ db.exec(`
 
     CREATE TABLE IF NOT EXISTS furniture_presets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT DEFAULT 'Untitled furniture',
-    width REAL NOT NULL,
+    title TEXT NOT NULL DEFAULT 'Untitled furniture',
+    color TEXT NOT NULL DEFAULT '#a3b18a',
     length REAL NOT NULL,
-    color TEXT DEFAULT '#a3b18a',
+    width REAL NOT NULL,
     owner_id INTEGER,
     FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
     );
