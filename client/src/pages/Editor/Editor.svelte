@@ -1,18 +1,24 @@
 <script>
   import { onMount } from "svelte";
-  import { navigate } from "svelte-routing";
   import { fetchGet } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
 
   const { projectId } = $props();
 
   let isLoggedIn = $state(false);
+  let rooms = $state([]);
 
   onMount(async () => {
-    const result = await fetchGet("/api/auth/session");
+    const sessionResult = await fetchGet("/api/auth/session");
 
-    if (result.data) {
+    if (sessionResult.data) {
       isLoggedIn = true;
+    }
+
+    if (projectId) {
+      const roomResult = await fetchGet(`/api/projects/${projectId}/rooms`);
+
+      rooms = roomResult.data;
     }
   });
 </script>
@@ -24,6 +30,12 @@
 {/if}
 
 {#if isLoggedIn}
-    <h2>My Projects</h2>
-    <ProjectList />
+  <h2>My Projects</h2>
+  <ProjectList />
 {/if}
+
+<ul>
+  {#each rooms as room (room.id)}
+    <li>{room.title} ({room.width} x {room.length} cm)</li>
+  {/each}
+</ul>

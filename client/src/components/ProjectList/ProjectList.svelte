@@ -1,7 +1,6 @@
 <script>
   import { onMount } from "svelte";
   import { fetchGet } from "../../util/fetch.js";
-  import { navigate } from "svelte-routing";
 
   let projects = $state([]);
 
@@ -14,6 +13,6 @@
 
 <ul>
   {#each projects as project (project.id)}
-    <li><button onclick={() => navigate(`/projects/${project.id}`)}>{project.title}</button></li>
+    <li><button onclick={() => location.href=`/projects/${project.id}`}>{project.title}</button></li>
   {/each}
 </ul>
