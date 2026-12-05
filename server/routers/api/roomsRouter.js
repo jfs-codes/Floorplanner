@@ -46,7 +46,9 @@ router.patch("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwne
 });
 
 router.delete("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, isRoomInProject, (req, res) => {
-  res.send();
+  db.prepare("DELETE FROM rooms WHERE id = ?;").run(req.params.roomId);
+
+  res.send({ data: req.room });
 });
 
 export default router;

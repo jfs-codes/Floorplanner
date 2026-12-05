@@ -43,9 +43,9 @@ router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) 
 });
 
 router.delete("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
-  const result = db.prepare("DELETE FROM projects WHERE id = ?;").run(req.params.projectId);
+  db.prepare("DELETE FROM projects WHERE id = ?;").run(req.params.projectId);
 
-  res.send({ data: result });
+  res.send({ data: req.project });
 });
 
 export default router;
