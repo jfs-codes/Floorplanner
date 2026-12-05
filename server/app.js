@@ -4,6 +4,7 @@ import cors from "cors";
 import session from "express-session";
 import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
+import roomsRouter from "./routers/api/roomsRouter.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use(
 
 app.use(authRouter);
 app.use(projectsRouter);
+app.use(roomsRouter);
 
 const PORT = process.env.PORT || 8080;
 
