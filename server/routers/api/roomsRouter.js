@@ -4,13 +4,15 @@ import { isLoggedIn, isProjectOwner, isRoomInProject } from "../../middleware/au
 
 const router = Router();
 
-router.get("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner, (req, res) => {
+router.use("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner)
+
+router.get("/api/projects/:projectId/rooms", (req, res) => {
   const rooms = db.prepare("SELECT * FROM rooms WHERE project_id = ?;").all(req.params.projectId);
 
   res.send({ data: rooms });
 });
 
-router.post("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner, (req, res) => {
+router.post("/api/projects/:projectId/rooms", (req, res) => {
   const edgeResult = db
     .prepare("SELECT MAX(x_position + width) AS furthest_right_edge FROM rooms WHERE project_id = ?;")
     .get(req.params.projectId);
@@ -26,7 +28,7 @@ router.post("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner, (req, 
   res.send({ data: room });
 });
 
-router.patch("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, isRoomInProject, (req, res) => {
+router.patch("/api/projects/:projectId/rooms/:roomId", isRoomInProject, (req, res) => {
   const { title, color, length, width, x_position, y_position } = req.body || {};
 
   const newTitle = title || req.room.title;
@@ -45,7 +47,7 @@ router.patch("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwne
   res.send({ data: room });
 });
 
-router.delete("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, isRoomInProject, (req, res) => {
+router.delete("/api/projects/:projectId/rooms/:roomId", isRoomInProject, (req, res) => {
   db.prepare("DELETE FROM rooms WHERE id = ?;").run(req.params.roomId);
 
   res.send({ data: req.room });

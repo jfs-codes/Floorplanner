@@ -4,17 +4,19 @@ import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.get("/api/projects", isLoggedIn, (req, res) => {
+router.use("/api/projects", isLoggedIn)
+
+router.get("/api/projects", (req, res) => {
   const projects = db.prepare("SELECT * FROM projects WHERE owner_id = ?;").all(req.session.userId);
 
   res.send({ data: projects });
 });
 
-router.get("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+router.get("/api/projects/:projectId", isProjectOwner, (req, res) => {
   res.send({ data: req.project });
 });
 
-router.post("/api/projects", isLoggedIn, (req, res) => {
+router.post("/api/projects", (req, res) => {
   const { title } = req.body || {};
 
   let insertResult;
@@ -30,7 +32,7 @@ router.post("/api/projects", isLoggedIn, (req, res) => {
   res.send({ data: project });
 });
 
-router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+router.patch("/api/projects/:projectId", isProjectOwner, (req, res) => {
   const { title } = req.body || {};
 
   const newTitle = title || req.project.title;
@@ -42,7 +44,7 @@ router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) 
   res.send({ data: project });
 });
 
-router.delete("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
+router.delete("/api/projects/:projectId", isProjectOwner, (req, res) => {
   db.prepare("DELETE FROM projects WHERE id = ?;").run(req.params.projectId);
 
   res.send({ data: req.project });

@@ -5,6 +5,7 @@ import session from "express-session";
 import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
 import roomsRouter from "./routers/api/roomsRouter.js";
+import furnitureRouter from "./routers/api/furnitureRouter.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use(
 app.use(authRouter);
 app.use(projectsRouter);
 app.use(roomsRouter);
+app.use(furnitureRouter);
 
 const PORT = process.env.PORT || 8080;
 
