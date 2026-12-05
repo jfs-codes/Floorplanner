@@ -1,6 +1,6 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectOwner, isFurnitureInProject } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
@@ -38,11 +38,12 @@ router.post("/api/projects/:projectId/furniture", (req, res) => {
   res.send({ data: furniture });
 });
 
-router.patch("/api/projects/:projectId/furniture/:furnitureId", (req, res) => {
+router.patch("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInProject, (req, res) => {
+  
   res.send();
 });
 
-router.delete("/api/projects/:projectId/furniture/:furnitureId", (req, res) => {
+router.delete("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInProject, (req, res) => {
   res.send();
 });
 

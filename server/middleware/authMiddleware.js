@@ -33,3 +33,16 @@ export function isRoomInProject(req, res, next) {
   req.room = foundRoom;
   next();
 }
+
+export function isFurnitureInProject(req, res, next) {
+  const foundFurniture = db
+    .prepare("SELECT * FROM furniture WHERE id = ? AND project_id = ?;")
+    .get(req.params.furnitureId, req.params.projectId);
+
+  if (!foundFurniture) {
+    return res.status(404).send({ errorMessage: "Furniture not found" });
+  }
+
+  req.furniture = foundFurniture;
+  next();
+}
