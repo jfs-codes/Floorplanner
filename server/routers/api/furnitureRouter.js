@@ -59,7 +59,9 @@ router.patch("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInPro
 });
 
 router.delete("/api/projects/:projectId/furniture/:furnitureId", isFurnitureInProject, (req, res) => {
-  res.send();
+  db.prepare("DELETE FROM furniture WHERE id = ?;").run(req.params.furnitureId);
+
+  res.send({ data: req.furniture });
 });
 
 export default router;
