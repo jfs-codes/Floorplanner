@@ -13,7 +13,29 @@ router.get("/api/projects/:projectId/furniture", (req, res) => {
 });
 
 router.post("/api/projects/:projectId/furniture", (req, res) => {
-  res.send();
+  const { preset_id } = req.body || {};
+
+  if (!preset_id) {
+    return res.status(400).send({ errorMessage: "You must choose a preset" });
+  }
+
+  const preset = db
+    .prepare("SELECT * FROM furniture_presets WHERE id = ? AND (owner_id IS NULL OR owner_id = ?);")
+    .get(preset_id, req.session.userId);
+
+  if (!preset) {
+    return res.status(404).send({ errorMessage: "No preset was found" });
+  }
+
+  const insertResult = db
+    .prepare(
+      "INSERT INTO furniture (title, color, length, width, x_position, y_position, project_id) VALUES (?, ?, ?, ?, ?, ?, ?);",
+    )
+    .run(preset.title, preset.color, preset.length, preset.width, 0, 0, req.params.projectId);
+
+  const furniture = db.prepare("SELECT * FROM furniture WHERE id = ?;").get(insertResult.lastInsertRowid);
+
+  res.send({ data: furniture });
 });
 
 router.patch("/api/projects/:projectId/furniture/:furnitureId", (req, res) => {
