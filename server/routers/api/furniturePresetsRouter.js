@@ -15,11 +15,33 @@ router.get("/api/furniture-presets", (req, res) => {
 });
 
 router.post("/api/furniture-presets", (req, res) => {
-  res.send();
+  const { title, color, length, width } = req.body || {};
+
+  if (!title || !color || !length || !width) {
+    return res.status(400).send({ errorMessage: "Please fill out all the information" });
+  }
+
+  const insertResult = db
+    .prepare("INSERT INTO furniture_presets (title, color, length, width, owner_id) VALUES (?, ?, ?, ?, ?);")
+    .run(title, color, length, width, req.session.userId);
+
+  const furniturePreset = db.prepare("SELECT * FROM furniture_presets WHERE id = ?;").get(insertResult.lastInsertRowid);
+
+  res.send({ data: furniturePreset });
 });
 
 router.delete("/api/furniture-presets/:furniturePresetId", (req, res) => {
-  res.send();
+  const ownedFurniturePreset = db
+    .prepare("SELECT * FROM furniture_presets WHERE id = ? AND owner_id = ?;")
+    .get(req.params.furniturePresetId, req.session.userId);
+
+  if (!ownedFurniturePreset) {
+    return res.status(404).send({ errorMessage: "Furniture preset wasn't found" });
+  }
+
+  db.prepare("DELETE FROM furniture_presets WHERE id = ?;").run(req.params.furniturePresetId);
+
+  res.send({ data: ownedFurniturePreset });
 });
 
 export default router;
