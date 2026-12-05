@@ -1,6 +1,6 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectOwner, isRoomInProject } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
@@ -26,11 +26,26 @@ router.post("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner, (req, 
   res.send({ data: room });
 });
 
-router.patch("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, (req, res) => {
-  res.send();
+router.patch("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, isRoomInProject, (req, res) => {
+  const { title, color, length, width, x_position, y_position } = req.body || {};
+
+  const newTitle = title || req.room.title;
+  const newColor = color || req.room.color;
+  const newLength = length || req.room.length;
+  const newWidth = width || req.room.width;
+  const newXPosition = x_position ?? req.room.x_position;
+  const newYPosition = y_position ?? req.room.y_position;
+
+  db.prepare(
+    "UPDATE rooms SET title = ?, color = ?, length = ?, width = ?, x_position = ?, y_position = ? WHERE id = ?;")
+    .run(newTitle, newColor, newLength, newWidth, newXPosition, newYPosition, req.params.roomId);
+
+  const room = db.prepare("SELECT * FROM rooms WHERE id = ?;").get(req.params.roomId);
+
+  res.send({ data: room });
 });
 
-router.delete("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, (req, res) => {
+router.delete("/api/projects/:projectId/rooms/:roomId", isLoggedIn, isProjectOwner, isRoomInProject, (req, res) => {
   res.send();
 });
 
