@@ -12,9 +12,14 @@ router.get("/api/projects", isLoggedIn, (req, res) => {
   res.send({ data: projects });
 });
 
-router.get("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
-  res.send({ data: req.project });
-});
+router.get(
+  "/api/projects/:projectId",
+  isLoggedIn,
+  isProjectOwner,
+  (req, res) => {
+    res.send({ data: req.project });
+  },
+);
 
 router.post("/api/projects", isLoggedIn, (req, res) => {
   const { title } = req.body;
@@ -34,24 +39,34 @@ router.post("/api/projects", isLoggedIn, (req, res) => {
   res.send({ data: result });
 });
 
-router.patch("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
-  const { title } = req.body;
+router.patch(
+  "/api/projects/:projectId",
+  isLoggedIn,
+  isProjectOwner,
+  (req, res) => {
+    const { title } = req.body;
 
-  const newTitle = title || req.project.title;
+    const newTitle = title || req.project.title;
 
-  const result = db
-    .prepare("UPDATE projects SET title = ? WHERE id = ?;")
-    .run(newTitle, req.params.id);
+    const result = db
+      .prepare("UPDATE projects SET title = ? WHERE id = ?;")
+      .run(newTitle, req.params.projectId);
 
-  res.send({ data: result });
-});
+    res.send({ data: result });
+  },
+);
 
-router.delete("/api/projects/:id", isLoggedIn, isProjectOwner, (req, res) => {
-  const result = db
-    .prepare("DELETE FROM projects WHERE id = ?;")
-    .run(req.params.id);
+router.delete(
+  "/api/projects/:projectId",
+  isLoggedIn,
+  isProjectOwner,
+  (req, res) => {
+    const result = db
+      .prepare("DELETE FROM projects WHERE id = ?;")
+      .run(req.params.projectId);
 
-  res.send({ data: result });
-});
+    res.send({ data: result });
+  },
+);
 
 export default router;

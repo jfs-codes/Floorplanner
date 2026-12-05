@@ -11,12 +11,12 @@ export function isLoggedIn(req, res, next) {
 export function isProjectOwner(req, res, next) {
   const foundProject = db
     .prepare("SELECT * FROM projects WHERE id = ? AND owner_id = ?;")
-    .get(req.params.id, req.session.userId);
+    .get(req.params.projectId, req.session.userId);
 
-    if (!foundProject) {
-      return res.status(404).send({ errorMessage: "Project not found" });
-    }
+  if (!foundProject) {
+    return res.status(404).send({ errorMessage: "Project not found" });
+  }
 
-    req.project = foundProject;
-    next();
+  req.project = foundProject;
+  next();
 }
