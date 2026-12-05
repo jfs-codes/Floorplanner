@@ -11,6 +11,7 @@ if (createMode) {
   db.exec("DROP TABLE IF EXISTS users;");
 }
 
+// DDL
 db.exec(`
     CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,8 +47,8 @@ db.exec(`
     x_position REAL NOT NULL,
     y_position REAL NOT NULL,
     rotation INTEGER NOT NULL DEFAULT 0,
-    room_id INTEGER NOT NULL,
-    FOREIGN KEY (room_id) REFERENCES rooms (id) ON DELETE CASCADE
+    project_id INTEGER NOT NULL,
+    FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS furniture_presets (
@@ -68,3 +69,25 @@ db.exec(`
     UNIQUE (project_id, user_id)
     );
     `);
+
+// DML
+
+if (createMode) {
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Single Bed', 200, 90);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Double Bed', 200, 160);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Desk', 70, 140);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Closet', 60, 100);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Couch', 90, 220);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Dining Table', 90, 160);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Chair', 50, 45);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Armchair', 85, 80);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('TV Table', 40, 160);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Coffee Table', 60, 110);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Fridge', 65, 60);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Oven', 60, 60);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Kitchen Counter', 60, 120);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Bookshelf', 30, 80);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Door', 10, 90);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Window', 10, 120);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Custom Item', 100, 100);");
+}

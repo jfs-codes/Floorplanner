@@ -1,26 +1,26 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner, isRoomInProject } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.use("/api/projects/:projectId/rooms/:roomId/furniture", isLoggedIn, isProjectOwner, isRoomInProject);
+router.use("/api/projects/:projectId/furniture", isLoggedIn, isProjectOwner);
 
-router.get("/api/projects/:projectId/rooms/:roomId/furniture", (req, res) => {
-  const furniture = db.prepare("SELECT * FROM furniture WHERE room_id = ?;").all(req.params.roomId);
+router.get("/api/projects/:projectId/furniture", (req, res) => {
+  const furniture = db.prepare("SELECT * FROM furniture WHERE project_id = ?;").all(req.params.projectId);
 
   res.send({ data: furniture });
 });
 
-router.post("/api/furniture", (req, res) => {
+router.post("/api/projects/:projectId/furniture", (req, res) => {
   res.send();
 });
 
-router.patch("/api/furniture/:id", (req, res) => {
+router.patch("/api/projects/:projectId/furniture/:furnitureId", (req, res) => {
   res.send();
 });
 
-router.delete("/api/furniture/:id", (req, res) => {
+router.delete("/api/projects/:projectId/furniture/:furnitureId", (req, res) => {
   res.send();
 });
 
