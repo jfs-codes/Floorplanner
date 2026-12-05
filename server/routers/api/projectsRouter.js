@@ -17,15 +17,17 @@ router.get("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) =>
 router.post("/api/projects", isLoggedIn, (req, res) => {
   const { title } = req.body || {};
 
-  let result;
+  let insertResult;
 
   if (title) {
-    result = db.prepare("INSERT INTO projects (owner_id, title) VALUES (?, ?);").run(req.session.userId, title);
+    insertResult = db.prepare("INSERT INTO projects (owner_id, title) VALUES (?, ?);").run(req.session.userId, title);
   } else {
-    result = db.prepare("INSERT INTO projects (owner_id) VALUES (?);").run(req.session.userId);
+    insertResult = db.prepare("INSERT INTO projects (owner_id) VALUES (?);").run(req.session.userId);
   }
 
-  res.send({ data: result });
+  const project = db.prepare("SELECT * FROM projects WHERE id = ?;").get(insertResult.lastInsertRowid);
+
+  res.send({ data: project });
 });
 
 router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
