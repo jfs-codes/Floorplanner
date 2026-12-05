@@ -4,7 +4,7 @@ import { isLoggedIn, isProjectOwner, isRoomInProject } from "../../middleware/au
 
 const router = Router();
 
-router.use("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner)
+router.use("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner);
 
 router.get("/api/projects/:projectId/rooms", (req, res) => {
   const rooms = db.prepare("SELECT * FROM rooms WHERE project_id = ?;").all(req.params.projectId);
@@ -39,8 +39,8 @@ router.patch("/api/projects/:projectId/rooms/:roomId", isRoomInProject, (req, re
   const newYPosition = y_position ?? req.room.y_position;
 
   db.prepare(
-    "UPDATE rooms SET title = ?, color = ?, length = ?, width = ?, x_position = ?, y_position = ? WHERE id = ?;")
-    .run(newTitle, newColor, newLength, newWidth, newXPosition, newYPosition, req.params.roomId);
+    "UPDATE rooms SET title = ?, color = ?, length = ?, width = ?, x_position = ?, y_position = ? WHERE id = ?;",
+  ).run(newTitle, newColor, newLength, newWidth, newXPosition, newYPosition, req.params.roomId);
 
   const room = db.prepare("SELECT * FROM rooms WHERE id = ?;").get(req.params.roomId);
 

@@ -4,7 +4,7 @@ import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.use("/api/projects", isLoggedIn)
+router.use("/api/projects", isLoggedIn);
 
 router.get("/api/projects", (req, res) => {
   const projects = db.prepare("SELECT * FROM projects WHERE owner_id = ?;").all(req.session.userId);

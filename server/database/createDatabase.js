@@ -11,7 +11,6 @@ if (createMode) {
   db.exec("DROP TABLE IF EXISTS users;");
 }
 
-// DDL
 db.exec(`
     CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,8 +68,6 @@ db.exec(`
     UNIQUE (project_id, user_id)
     );
     `);
-
-// DML
 
 if (createMode) {
   db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Single Bed', 200, 90);");
