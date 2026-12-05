@@ -1,9 +1,8 @@
 <script>
   import { Router, Route } from "svelte-routing";
   import { Toaster } from "svelte-french-toast";
-  import Home from "./pages/Home/Home.svelte";
+  import Editor from "./pages/Editor/Editor.svelte";
   import Auth from "./pages/Auth/Auth.svelte";
-  import Dashboard from "./pages/Dashboard/Dashboard.svelte";
 
   const url = "";
 </script>
@@ -12,8 +11,8 @@
   <Toaster position="bottom-right" />
 
   <div>
-    <Route path="/"><Home /></Route>
+    <Route path="/"><Editor /></Route>
     <Route path="/login"><Auth /></Route>
-    <Route path="/dashboard"><Dashboard /></Route>
+    <Route path="/projects/:projectId" let:params><Editor projectId={params.projectId} /></Route>
   </div>
 </Router>

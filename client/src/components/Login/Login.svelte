@@ -14,7 +14,7 @@
     const result = await fetchPost("/api/auth/login", { email, password });
 
     if (result.data) {
-      navigate("/dashboard");
+      navigate("/");
     } else {
       toast.error(result.errorMessage);
     }
