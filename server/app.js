@@ -6,6 +6,7 @@ import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
 import roomsRouter from "./routers/api/roomsRouter.js";
 import furnitureRouter from "./routers/api/furnitureRouter.js";
+import furniturePresets from "./routers/api/furniturePresetsRouter.js";
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use(authRouter);
 app.use(projectsRouter);
 app.use(roomsRouter);
 app.use(furnitureRouter);
+app.use(furniturePresets);
 
 const PORT = process.env.PORT || 8080;
 
