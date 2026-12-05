@@ -35,9 +35,11 @@ router.patch("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) 
 
   const newTitle = title || req.project.title;
 
-  const result = db.prepare("UPDATE projects SET title = ? WHERE id = ?;").run(newTitle, req.params.projectId);
+  db.prepare("UPDATE projects SET title = ? WHERE id = ?;").run(newTitle, req.params.projectId);
 
-  res.send({ data: result });
+  const project = db.prepare("SELECT * FROM projects WHERE id = ?;").get(req.params.projectId);
+
+  res.send({ data: project });
 });
 
 router.delete("/api/projects/:projectId", isLoggedIn, isProjectOwner, (req, res) => {
