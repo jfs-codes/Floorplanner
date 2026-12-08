@@ -13,10 +13,10 @@
 
     const result = await fetchPost("/api/auth/login", { email, password });
 
-    if (result.data) {
-      navigate("/");
-    } else {
+    if (!result.data) {
       toast.error(result.errorMessage);
+    } else {
+      navigate("/");
     }
   }
 </script>
