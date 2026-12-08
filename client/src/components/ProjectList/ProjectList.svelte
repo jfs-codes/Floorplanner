@@ -16,16 +16,6 @@
     projects = result.data;
   });
 
-  async function deleteProject(id) {
-    const result = await fetchDelete(`/api/projects/${id}`);
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      projects = projects.filter((project) => project.id !== id);
-    }
-  }
-
   async function createProject(event) {
     event.preventDefault();
 
@@ -54,6 +44,16 @@
     } else {
       projects = projects.map((project) => (project.id === updatingProjectId ? result.data : project));
       updatingProjectId = null;
+    }
+  }
+
+  async function deleteProject(id) {
+    const result = await fetchDelete(`/api/projects/${id}`);
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      projects = projects.filter((project) => project.id !== id);
     }
   }
 </script>
