@@ -21,8 +21,8 @@
 
   function drag(event) {
     if (isDragging) {
-      offsetX = event.clientX - startMouseX / SCALE;
-      offsetY = event.clientY - startMouseY / SCALE;
+      offsetX = (event.clientX - startMouseX) / SCALE;
+      offsetY = (event.clientY - startMouseY) / SCALE;
     }
   }
 
