@@ -1,4 +1,7 @@
 .room {
     position: absolute;
     border: 0.1rem solid #557d74;
+    user-select: none;
+    touch-action: none;
+    cursor: grab;
 }

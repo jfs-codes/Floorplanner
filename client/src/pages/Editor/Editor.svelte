@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import toast from "svelte-french-toast";
-  import { fetchGet, fetchPost } from "../../util/fetch.js";
+  import { fetchGet, fetchPatch, fetchPost } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
@@ -48,6 +48,16 @@
       furniture.push(result.data);
     }
   }
+
+  async function moveRoom(id, x, y) {
+    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { x_position: x, y_position: y });
+
+    if (!result.data) {
+      toast.error(result.errorMessage)
+    } else {
+      rooms = rooms.map((room) => room.id === id ? result.data : room);
+    }
+  }
 </script>
 
 <Header {isLoggedIn} />
@@ -65,4 +75,4 @@
   <ProjectList />
 {/if}
 
-<Floorplan {rooms} {furniture} />
+<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} />

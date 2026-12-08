@@ -2,13 +2,48 @@
   import { SCALE } from "../../util/scale.js";
   import "../../assets/css/room.css";
 
-  const { room } = $props();
+  const { room, onMove } = $props();
+
+  let isDragging = $state(false);
+  let startMouseX = 0;
+  let startMouseY = 0;
+  let offsetX = $state(0);
+  let offsetY = $state(0);
+
+  function startDrag(event) {
+    isDragging = true;
+
+    startMouseX = event.clientX;
+    startMouseY = event.clientY;
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function drag(event) {
+    if (isDragging) {
+      offsetX = event.clientX - startMouseX / SCALE;
+      offsetY = event.clientY - startMouseY / SCALE;
+    }
+  }
+
+  async function stopDrag() {
+    isDragging = false;
+
+    await onMove(room.id, room.x_position + offsetX, room.y_position + offsetY);
+    offsetX = 0;
+    offsetY = 0;
+  }
 </script>
 
 <div
   class="room"
-  style="left: {room.x_position * SCALE}px; top: {room.y_position * SCALE}px; width: {room.width *
-    SCALE}px; height: {room.length * SCALE}px; background-color: {room.color}"
+  role="button"
+  tabindex="0"
+  style="left: {(room.x_position + offsetX) * SCALE}px; top: {(room.y_position + offsetY) *
+    SCALE}px; width: {room.width * SCALE}px; height: {room.length * SCALE}px; background-color: {room.color}"
+  onpointerdown={startDrag}
+  onpointermove={drag}
+  onpointerup={stopDrag}
 >
   {room.title}
 </div>
