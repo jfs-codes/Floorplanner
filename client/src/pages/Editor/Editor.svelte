@@ -4,6 +4,7 @@
   import { fetchGet, fetchPost } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
+  import Header from "../../components/Header/Header.svelte";
 
   const { projectId } = $props();
 
@@ -34,6 +35,8 @@
     }
   }
 </script>
+
+<Header {isLoggedIn}/>
 
 {#if projectId}
   <h1>Project {projectId}</h1>
