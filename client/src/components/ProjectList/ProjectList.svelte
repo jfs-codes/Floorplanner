@@ -1,11 +1,14 @@
 <script>
   import { onMount } from "svelte";
-  import { fetchGet, fetchDelete, fetchPatch } from "../../util/fetch.js";
+  import { fetchGet, fetchDelete, fetchPatch, fetchPost } from "../../util/fetch.js";
   import toast from "svelte-french-toast";
 
   let projects = $state([]);
+
+  let projectTitle = $state("");
+
   let updatingProjectId = $state(null);
-  let newTitle = $state("");
+  let updatedTitle = $state("");
 
   onMount(async () => {
     const result = await fetchGet("/api/projects");
@@ -23,15 +26,28 @@
     }
   }
 
+  async function createProject(event) {
+    event.preventDefault();
+
+    const result = await fetchPost("/api/projects", { title: projectTitle });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      projects.push(result.data);
+      projectTitle = "";
+    }
+  }
+
   function startUpdating(id, title) {
     updatingProjectId = id;
-    newTitle = title;
+    updatedTitle = title;
   }
 
   async function renameProject(event) {
     event.preventDefault();
 
-    const result = await fetchPatch(`/api/projects/${updatingProjectId}`, { title: newTitle });
+    const result = await fetchPatch(`/api/projects/${updatingProjectId}`, { title: updatedTitle });
 
     if (!result.data) {
       toast.error(result.errorMessage);
@@ -42,12 +58,17 @@
   }
 </script>
 
+<form onsubmit={createProject}>
+  <input bind:value={projectTitle} placeholder="Untitled project" />
+  <button>Add project</button>
+</form>
+
 <ul>
   {#each projects as project (project.id)}
     <li>
       {#if updatingProjectId === project.id}
         <form onsubmit={renameProject}>
-          <input bind:value={newTitle} />
+          <input bind:value={updatedTitle} />
           <button>Save</button>
         </form>
       {:else}
