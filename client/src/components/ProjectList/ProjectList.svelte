@@ -54,6 +54,7 @@
       toast.error(result.errorMessage);
     } else {
       projects = projects.filter((project) => project.id !== id);
+      toast.success("Project deleted");
     }
   }
 </script>
