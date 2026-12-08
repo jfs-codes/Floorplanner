@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
-  import { fetchGet } from "../../util/fetch.js";
+  import toast from "svelte-french-toast";
+  import { fetchGet, fetchPost } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
 
@@ -22,10 +23,21 @@
       rooms = roomResult.data;
     }
   });
+
+  async function addRoom() {
+    const result = await fetchPost(`/api/projects/${projectId}/rooms`, {});
+
+    if (!result.data) {
+      toast.error(result.errorMessage)
+    } else {
+      rooms.push(result.data);
+    }
+  }
 </script>
 
 {#if projectId}
   <h1>Project {projectId}</h1>
+  <button onclick={addRoom}>Add room</button>
 {:else}
   <h1>New Project</h1>
 {/if}
@@ -35,4 +47,4 @@
   <ProjectList />
 {/if}
 
-<Floorplan rooms={rooms} />
+<Floorplan {rooms} />
