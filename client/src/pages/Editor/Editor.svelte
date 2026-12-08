@@ -5,6 +5,7 @@
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
+  import FurnitureCatalog from "../../components/FurnitureCatalog/FurnitureCatalog.svelte";
 
   const { projectId } = $props();
 
@@ -32,18 +33,29 @@
     const result = await fetchPost(`/api/projects/${projectId}/rooms`, {});
 
     if (!result.data) {
-      toast.error(result.errorMessage)
+      toast.error(result.errorMessage);
     } else {
       rooms.push(result.data);
     }
   }
+
+  async function addFurniture(presetId) {
+    const result = await fetchPost(`/api/projects/${projectId}/furniture`, { preset_id: presetId });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture.push(result.data);
+    }
+  }
 </script>
 
-<Header {isLoggedIn}/>
+<Header {isLoggedIn} />
 
 {#if projectId}
   <h1>Project {projectId}</h1>
   <button onclick={addRoom}>Add room</button>
+  <FurnitureCatalog onPick={addFurniture} />
 {:else}
   <h1>New Project</h1>
 {/if}
