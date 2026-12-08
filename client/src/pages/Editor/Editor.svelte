@@ -10,6 +10,7 @@
 
   let isLoggedIn = $state(false);
   let rooms = $state([]);
+  let furniture = $state([]);
 
   onMount(async () => {
     const sessionResult = await fetchGet("/api/auth/session");
@@ -20,8 +21,10 @@
 
     if (projectId) {
       const roomResult = await fetchGet(`/api/projects/${projectId}/rooms`);
+      const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
 
       rooms = roomResult.data;
+      furniture = furnitureResult.data;
     }
   });
 
@@ -50,4 +53,4 @@
   <ProjectList />
 {/if}
 
-<Floorplan {rooms} />
+<Floorplan {rooms} {furniture} />

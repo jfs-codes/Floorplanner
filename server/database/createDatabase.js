@@ -40,7 +40,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS furniture (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
-    color TEXT NOT NULL DEFAULT '#a3b18a',
+    color TEXT NOT NULL DEFAULT '#b08968',
     length REAL NOT NULL,
     width REAL NOT NULL,
     x_position REAL NOT NULL,
@@ -53,7 +53,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS furniture_presets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
-    color TEXT NOT NULL DEFAULT '#a3b18a',
+    color TEXT NOT NULL DEFAULT '#b08968',
     length REAL NOT NULL,
     width REAL NOT NULL,
     owner_id INTEGER,
