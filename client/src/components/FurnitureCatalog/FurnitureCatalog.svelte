@@ -20,6 +20,7 @@
       toast.error(result.errorMessage);
     } else {
       presets = presets.filter((preset) => preset.id !== id);
+      toast.success("Project deleted");
     }
   }
 </script>
