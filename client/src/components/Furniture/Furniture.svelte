@@ -1,5 +1,6 @@
 <script>
   import { SCALE } from "../../util/scale.js";
+  import { snapToGrid } from "../../util/grid.js";
   import "../../assets/css/furniture.css";
 
   const { item, onMove, onDelete } = $props();
@@ -30,7 +31,7 @@
     isDragging = false;
 
     if (offsetX !== 0 || offsetY !== 0) {
-      await onMove(item.id, item.x_position + offsetX, item.y_position + offsetY);
+      await onMove(item.id, snapToGrid(item.x_position + offsetX), snapToGrid(item.y_position + offsetY));
     }
     offsetX = 0;
     offsetY = 0;

@@ -1,4 +1,7 @@
 .floorplan {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   position: relative;
   height: 40rem;
   border: 0.1rem solid black;

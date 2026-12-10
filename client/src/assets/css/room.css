@@ -4,4 +4,5 @@
     user-select: none;
     touch-action: none;
     cursor: grab;
+    box-sizing: border-box;
 }
