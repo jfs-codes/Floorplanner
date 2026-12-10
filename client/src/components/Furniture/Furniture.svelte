@@ -38,7 +38,7 @@
 </script>
 
 <div
-  class="furniture"
+  class="furniture {item.type}"
   role="button"
   tabindex="0"
   style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) * SCALE}px; width: {item.width *

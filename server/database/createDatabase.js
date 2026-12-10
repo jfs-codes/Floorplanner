@@ -41,7 +41,7 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
     color TEXT NOT NULL DEFAULT '#b08968',
-    type TEXT NOT NULL DEFAULT 'Furniture' CHECK( type IN ('Furniture', 'Door', 'Window') ),
+    type TEXT NOT NULL DEFAULT 'furniture' CHECK( type IN ('furniture', 'door', 'window') ),
     length REAL NOT NULL,
     width REAL NOT NULL,
     x_position REAL NOT NULL,
@@ -55,7 +55,7 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
     color TEXT NOT NULL DEFAULT '#b08968',
-    type TEXT NOT NULL DEFAULT 'Furniture' CHECK( type IN ('Furniture', 'Door', 'Window') ),
+    type TEXT NOT NULL DEFAULT 'furniture' CHECK( type IN ('furniture', 'door', 'window') ),
     length REAL NOT NULL,
     width REAL NOT NULL,
     owner_id INTEGER,
@@ -86,7 +86,11 @@ if (createMode) {
   db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Oven', 60, 60);");
   db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Kitchen Counter', 60, 120);");
   db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Bookshelf', 30, 80);");
-  db.exec("INSERT INTO furniture_presets (title, type, length, width) VALUES ('Door', 'Door', 90, 90);");
-  db.exec("INSERT INTO furniture_presets (title, type, length, width) VALUES ('Window', 'Window', 10, 120);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Sink', 45, 60);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Toilet', 65, 40);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Shower', 90, 90);");
+  db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Bath', 70, 170);");
+  db.exec("INSERT INTO furniture_presets (title, type, length, width) VALUES ('Door', 'door', 90, 90);");
+  db.exec("INSERT INTO furniture_presets (title, type, length, width) VALUES ('Window', 'window', 10, 120);");
   db.exec("INSERT INTO furniture_presets (title, length, width) VALUES ('Custom Item', 100, 100);");
 }

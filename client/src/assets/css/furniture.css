@@ -1,7 +1,13 @@
 .furniture {
   position: absolute;
-  border: 0.1rem solid #7f5539;
+  border: 0.1rem solid black;
   user-select: none;
   touch-action: none;
   cursor: grab;
+}
+
+.door {
+  border-top-right-radius: 100%;
+  border-left: 0.25rem solid black;
+  border-bottom: none;
 }
