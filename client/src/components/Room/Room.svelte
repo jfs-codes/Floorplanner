@@ -41,7 +41,8 @@
 </script>
 
 <div
-  class="room {isSelected ? 'selected' : ''}"
+  class="room"
+  class:selected={isSelected}
   role="button"
   tabindex="0"
   style="left: {(room.x_position + offsetX) * SCALE}px; top: {(room.y_position + offsetY) *
