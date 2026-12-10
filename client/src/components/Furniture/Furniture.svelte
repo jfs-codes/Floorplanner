@@ -3,7 +3,7 @@
   import { snapToGrid } from "../../util/grid.js";
   import "../../assets/css/furniture.css";
 
-  const { item, onMove, onDelete } = $props();
+  const { item, onMove, onDelete, onSelect, isSelected } = $props();
 
   let isDragging = $state(false);
   let startMouseX = 0;
@@ -32,6 +32,8 @@
 
     if (offsetX !== 0 || offsetY !== 0) {
       await onMove(item.id, snapToGrid(item.x_position + offsetX), snapToGrid(item.y_position + offsetY));
+    } else {
+      onSelect(item.id);
     }
     offsetX = 0;
     offsetY = 0;
@@ -39,11 +41,11 @@
 </script>
 
 <div
-  class="furniture {item.type}"
+  class="furniture {item.type} {isSelected ? 'selected' : ''}"
   role="button"
   tabindex="0"
-  style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) * SCALE}px; width: {item.width *
-    SCALE}px; height: {item.length * SCALE}px; background-color: {item.color}"
+  style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) *
+    SCALE}px; width: {item.width * SCALE}px; height: {item.length * SCALE}px; background-color: {item.color}"
   onpointerdown={startDrag}
   onpointermove={drag}
   onpointerup={stopDrag}

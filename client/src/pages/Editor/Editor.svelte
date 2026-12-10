@@ -13,6 +13,9 @@
   let rooms = $state([]);
   let furniture = $state([]);
 
+  let selectedRoomId = $state(null);
+  let selectedFurnitureId = $state(null);
+
   onMount(async () => {
     const sessionResult = await fetchGet("/api/auth/session");
 
@@ -47,6 +50,21 @@
     } else {
       furniture.push(result.data);
     }
+  }
+
+  function selectRoom(id) {
+    selectedRoomId = id;
+    selectedFurnitureId = null;
+  }
+
+  function selectFurniture(id) {
+    selectedFurnitureId = id;
+    selectedRoomId = null;
+  }
+
+  function deselect() {
+    selectedRoomId = null;
+    selectedFurnitureId = null;
   }
 
   async function moveRoom(id, x, y) {
@@ -110,6 +128,11 @@
 <Floorplan
   {rooms}
   {furniture}
+  {selectedRoomId}
+  {selectedFurnitureId}
+  onSelectRoom={selectRoom}
+  onSelectFurniture={selectFurniture}
+  onDeselect={deselect}
   onMoveRoom={moveRoom}
   onMoveFurniture={moveFurniture}
   onDeleteRoom={deleteRoom}

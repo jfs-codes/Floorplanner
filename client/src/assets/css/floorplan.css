@@ -6,3 +6,7 @@
   height: 40rem;
   border: 0.1rem solid black;
 }
+
+.selected {
+  outline: 0.2rem solid #2563eb;
+}
