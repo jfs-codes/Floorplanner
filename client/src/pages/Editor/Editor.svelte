@@ -79,6 +79,17 @@
       toast.success("Room deleted");
     }
   }
+
+  async function deleteFurniture(id) {
+    const result = await fetchDelete(`/api/projects/${projectId}/furniture/${id}`);
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.filter((item) => item.id !== id);
+      toast.success("Furniture deleted");
+    }
+  }
 </script>
 
 <Header {isLoggedIn} />
@@ -96,4 +107,11 @@
   <ProjectList />
 {/if}
 
-<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} onMoveFurniture={moveFurniture} onDeleteRoom={deleteRoom} />
+<Floorplan
+  {rooms}
+  {furniture}
+  onMoveRoom={moveRoom}
+  onMoveFurniture={moveFurniture}
+  onDeleteRoom={deleteRoom}
+  onDeleteFurniture={deleteFurniture}
+/>
