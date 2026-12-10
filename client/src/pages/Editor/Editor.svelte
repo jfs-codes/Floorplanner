@@ -53,9 +53,19 @@
     const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { x_position: x, y_position: y });
 
     if (!result.data) {
-      toast.error(result.errorMessage)
+      toast.error(result.errorMessage);
     } else {
-      rooms = rooms.map((room) => room.id === id ? result.data : room);
+      rooms = rooms.map((room) => (room.id === id ? result.data : room));
+    }
+  }
+
+  async function moveFurniture(id, x, y) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { x_position: x, y_position: y });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.map((item) => (item.id === id ? result.data : item));
     }
   }
 </script>
@@ -75,4 +85,4 @@
   <ProjectList />
 {/if}
 
-<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} />
+<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} onMoveFurniture={moveFurniture} />

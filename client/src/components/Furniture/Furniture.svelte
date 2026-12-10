@@ -2,13 +2,50 @@
   import { SCALE } from "../../util/scale.js";
   import "../../assets/css/furniture.css";
 
-  const { item } = $props();
+  const { item, onMove } = $props();
+
+  let isDragging = $state(false);
+  let startMouseX = 0;
+  let startMouseY = 0;
+  let offsetX = $state(0);
+  let offsetY = $state(0);
+
+  function startDrag(event) {
+    isDragging = true;
+
+    startMouseX = event.clientX;
+    startMouseY = event.clientY;
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function drag(event) {
+    if (isDragging) {
+      offsetX = (event.clientX - startMouseX) / SCALE;
+      offsetY = (event.clientY - startMouseY) / SCALE;
+    }
+  }
+
+  async function stopDrag() {
+    isDragging = false;
+
+    if (offsetX !== 0 || offsetY !== 0) {
+      await onMove(item.id, item.x_position + offsetX, item.y_position + offsetY);
+    }
+    offsetX = 0;
+    offsetY = 0;
+  }
 </script>
 
 <div
   class="furniture"
-  style="left: {item.x_position * SCALE}px; top: {item.y_position * SCALE}px; width: {item.width *
+  role="button"
+  tabindex="0"
+  style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) * SCALE}px; width: {item.width *
     SCALE}px; height: {item.length * SCALE}px; background-color: {item.color}"
+  onpointerdown={startDrag}
+  onpointermove={drag}
+  onpointerup={stopDrag}
 >
   {item.title}
 </div>
