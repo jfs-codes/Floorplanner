@@ -29,7 +29,9 @@
   async function stopDrag() {
     isDragging = false;
 
-    await onMove(room.id, room.x_position + offsetX, room.y_position + offsetY);
+    if (offsetX !== 0 || offsetY !== 0) {
+      await onMove(room.id, room.x_position + offsetX, room.y_position + offsetY);
+    }
     offsetX = 0;
     offsetY = 0;
   }
