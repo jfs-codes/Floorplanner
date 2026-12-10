@@ -3,12 +3,12 @@
   import Room from "../Room/Room.svelte";
   import Furniture from "../Furniture/Furniture.svelte";
 
-  const { rooms, furniture, onMoveRoom, onMoveFurniture } = $props();
+  const { rooms, furniture, onMoveRoom, onMoveFurniture, onDeleteRoom } = $props();
 </script>
 
 <div class="floorplan">
   {#each rooms as room (room.id)}
-    <Room {room} onMove={onMoveRoom} />
+    <Room {room} onMove={onMoveRoom} onDelete={onDeleteRoom} />
   {/each}
 
   {#each furniture as item (item.id)}

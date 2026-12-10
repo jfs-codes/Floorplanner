@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import toast from "svelte-french-toast";
-  import { fetchGet, fetchPatch, fetchPost } from "../../util/fetch.js";
+  import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
@@ -68,6 +68,17 @@
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
     }
   }
+
+  async function deleteRoom(id) {
+    const result = await fetchDelete(`/api/projects/${projectId}/rooms/${id}`);
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      rooms = rooms.filter((room) => room.id !== id);
+      toast.success("Room deleted");
+    }
+  }
 </script>
 
 <Header {isLoggedIn} />
@@ -85,4 +96,4 @@
   <ProjectList />
 {/if}
 
-<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} onMoveFurniture={moveFurniture} />
+<Floorplan {rooms} {furniture} onMoveRoom={moveRoom} onMoveFurniture={moveFurniture} onDeleteRoom={deleteRoom} />

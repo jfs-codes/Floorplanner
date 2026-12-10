@@ -2,7 +2,7 @@
   import { SCALE } from "../../util/scale.js";
   import "../../assets/css/room.css";
 
-  const { room, onMove } = $props();
+  const { room, onMove, onDelete } = $props();
 
   let isDragging = $state(false);
   let startMouseX = 0;
@@ -48,4 +48,5 @@
   onpointerup={stopDrag}
 >
   {room.title}
+  <button onpointerdown={(event) => event.stopPropagation()} onclick={() => onDelete(room.id)}>Delete</button>
 </div>
