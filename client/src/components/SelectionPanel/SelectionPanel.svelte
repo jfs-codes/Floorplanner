@@ -1,4 +1,5 @@
 <script>
+import "../../assets/css/selection-panel.css";
   import { rotate } from "../../util/rotate.js";
 
   let { item, lengthInput = $bindable(), widthInput = $bindable(), onResize, onRotate, onDelete, onClose } = $props();
