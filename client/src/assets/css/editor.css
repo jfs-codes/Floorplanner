@@ -9,7 +9,7 @@
 
 .catalog-sidebar {
   position: absolute;
-  top: 5rem;
+  top: 1rem;
   left: 1rem;
   z-index: 10;
   background-color: tan;

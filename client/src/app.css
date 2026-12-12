@@ -1,5 +1,11 @@
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/Nunito-VariableFont_wght.ttf");
+}
+
 body {
   margin: 0;
+  font-family: Nunito, sans-serif;
 }
 
 .button {
@@ -12,4 +18,8 @@ body {
 
 .button:hover {
   background-color: #557d74;
+}
+
+button, input {
+  font-family: inherit;
 }

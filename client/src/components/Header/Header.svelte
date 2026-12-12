@@ -1,5 +1,6 @@
 <script>
   import { navigate } from "svelte-routing";
+  import '../../assets/css/header.css';
   import { fetchPost } from "../../util/fetch.js";
 
   const { isLoggedIn } = $props();
@@ -14,8 +15,10 @@
   }
 </script>
 
-{#if isLoggedIn}
-  <button onclick={logout}>Log out</button>
-{:else}
-  <button onclick={login}>Log in</button>
-{/if}
+<div class="header">
+  {#if isLoggedIn}
+    <button class="header-button" onclick={logout}>Log out</button>
+  {:else}
+    <button class="header-button" onclick={login}>Log in</button>
+  {/if}
+</div>

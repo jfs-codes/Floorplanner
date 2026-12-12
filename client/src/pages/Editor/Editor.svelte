@@ -160,9 +160,8 @@
   }
 </script>
 
-<Header {isLoggedIn} />
-
 <div class="editor">
+  <Header {isLoggedIn} />
   {#if projectId}
     <aside class="catalog-sidebar" class:open={isCatalogOpen}>
       {#if isCatalogOpen}
@@ -178,7 +177,7 @@
     {#if projectId}
       <h1 class="project-title">Project {projectId}</h1>
     {:else}
-      <h1>New Project</h1>
+      <h1 class="project-title">New Project</h1>
     {/if}
     {#if selectedRoomId}
       <SelectionPanel
