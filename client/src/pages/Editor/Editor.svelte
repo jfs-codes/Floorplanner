@@ -26,6 +26,7 @@
   let titleInput = $state("");
   let lengthInput = $state(0);
   let widthInput = $state(0);
+  let colorInput = $state("");
 
   onMount(async () => {
     const sessionResult = await fetchGet("/api/auth/session");
@@ -89,6 +90,7 @@
     titleInput = foundRoom.title;
     lengthInput = foundRoom.length;
     widthInput = foundRoom.width;
+    colorInput = foundRoom.color;
   }
 
   function selectFurniture(id) {
@@ -99,6 +101,7 @@
     titleInput = foundFurniture.title;
     lengthInput = foundFurniture.length;
     widthInput = foundFurniture.width;
+    colorInput = foundFurniture.color;
   }
 
   function deselect() {
@@ -196,6 +199,38 @@
     }
   }
 
+  function previewRoomColor(id, color) {
+    const foundRoom = rooms.find((room) => room.id === id);
+
+    foundRoom.color = color;
+  }
+
+  async function recolorRoom(id, color) {
+    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { color: color });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      rooms = rooms.map((room) => (room.id === id ? result.data : room));
+    }
+  }
+
+  function previewFurnitureColor(id, color) {
+    const foundFurniture = furniture.find((item) => item.id === id);
+
+    foundFurniture.color = color;
+  }
+
+  async function recolorFurniture(id, color) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { color: color });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.map((item) => (item.id === id ? result.data : item));
+    }
+  }
+
   async function rotateFurniture(id, rotation) {
     const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { rotation: rotation });
 
@@ -276,6 +311,8 @@
         onRename={renameRoom}
         onPreviewSize={previewRoomSize}
         onResize={resizeRoom}
+        onPreviewColor={previewRoomColor}
+        onRecolor={recolorRoom}
         onClose={deselect}
         onDelete={deleteRoom}
       />
@@ -290,6 +327,8 @@
         onRename={renameFurniture}
         onPreviewSize={previewFurnitureSize}
         onResize={resizeFurniture}
+        onPreviewColor={previewFurnitureColor}
+        onRecolor={recolorFurniture}
         onRotate={rotateFurniture}
         onClose={deselect}
         onDelete={deleteFurniture}

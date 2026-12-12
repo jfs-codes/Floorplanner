@@ -7,11 +7,14 @@
     titleInput = $bindable(),
     lengthInput = $bindable(),
     widthInput = $bindable(),
+    colorInput = $bindable(),
     onSavePreset,
     onPreviewTitle,
     onRename,
     onPreviewSize,
     onResize,
+    onPreviewColor,
+    onRecolor,
     onRotate,
     onDelete,
     onClose,
@@ -42,6 +45,13 @@
       onchange={() => onResize(item.id, lengthInput, widthInput)}
     />
   </label>
+
+  <input
+    type="color"
+    bind:value={colorInput}
+    oninput={() => onPreviewColor(item.id, colorInput)}
+    onchange={() => onRecolor(item.id, colorInput)}
+  />
 
   {#if onRotate}
     <button onclick={() => onRotate(item.id, rotate(item.rotation))}>Rotate 90°</button>
