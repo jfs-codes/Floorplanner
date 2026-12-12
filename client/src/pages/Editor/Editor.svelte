@@ -209,6 +209,7 @@
       onSelectFurniture={selectFurniture}
       onMoveRoom={moveRoom}
       onMoveFurniture={moveFurniture}
+      onDeselect={deselect}
     />
   </main>
 </div>

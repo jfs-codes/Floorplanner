@@ -14,6 +14,7 @@
     selectedFurnitureId,
     onMoveRoom,
     onMoveFurniture,
+    onDeselect,
   } = $props();
 
   let isPanning = $state(false);
@@ -47,6 +48,9 @@
   }
 
   function stopPan() {
+    if (isPanning && panX === startPanX && panY === startPanY) {
+      onDeselect();
+    }
     isPanning = false;
   }
 </script>
