@@ -8,6 +8,7 @@
   const {
     rooms,
     furniture,
+    isSnapping,
     onSelectRoom,
     selectedRoomId,
     onSelectFurniture,
@@ -67,12 +68,13 @@
 >
   <div style="transform: translate({panX}px, {panY}px);">
     {#each rooms as room (room.id)}
-      <Room {room} isSelected={room.id === selectedRoomId} onSelect={onSelectRoom} onMove={onMoveRoom} />
+      <Room {room} {isSnapping} isSelected={room.id === selectedRoomId} onSelect={onSelectRoom} onMove={onMoveRoom} />
     {/each}
 
     {#each furniture as item (item.id)}
       <Furniture
         {item}
+        {isSnapping}
         isSelected={item.id === selectedFurnitureId}
         onSelect={onSelectFurniture}
         onMove={onMoveFurniture}

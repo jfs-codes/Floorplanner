@@ -18,6 +18,7 @@
   let furniture = $state([]);
 
   let isCatalogOpen = $state(false);
+  let isSnapping = $state(true);
 
   let selectedRoomId = $state(null);
   let selectedFurnitureId = $state(null);
@@ -181,6 +182,13 @@
   <main class="editor-main">
     {#if projectId}
       <h1 class="project-title">{project.title}</h1>
+      <div class="snap-toggle">
+        <label class="switch">
+          <input type="checkbox" bind:checked={isSnapping} />
+          <span class="slider"></span>
+        </label>
+        <span>Snap to grid</span>
+      </div>
     {:else}
       <h1 class="project-title">New Project</h1>
     {/if}
@@ -209,6 +217,7 @@
       {furniture}
       {selectedRoomId}
       {selectedFurnitureId}
+      {isSnapping}
       onSelectRoom={selectRoom}
       onSelectFurniture={selectFurniture}
       onMoveRoom={moveRoom}

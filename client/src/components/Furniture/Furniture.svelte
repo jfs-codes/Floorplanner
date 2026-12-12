@@ -3,7 +3,7 @@
   import { snapToGrid } from "../../util/grid.js";
   import "../../assets/css/furniture.css";
 
-  const { item, onMove, onSelect, isSelected } = $props();
+  const { item, isSnapping, onMove, onSelect, isSelected } = $props();
 
   let isDragging = $state(false);
   let startMouseX = 0;
@@ -31,7 +31,11 @@
     isDragging = false;
 
     if (offsetX !== 0 || offsetY !== 0) {
-      await onMove(item.id, snapToGrid(item.x_position + offsetX), snapToGrid(item.y_position + offsetY));
+      await onMove(
+        item.id,
+        isSnapping ? snapToGrid(item.x_position + offsetX) : item.x_position + offsetX,
+        isSnapping ? snapToGrid(item.y_position + offsetY) : item.y_position + offsetY,
+      );
     } else {
       onSelect(item.id);
     }
