@@ -3,7 +3,7 @@
   import { snapToGrid } from "../../util/grid.js";
   import "../../assets/css/room.css";
 
-  const { room, onMove, onDelete, onSelect, isSelected } = $props();
+  const { room, onMove, onSelect, isSelected } = $props();
 
   let isDragging = $state(false);
   let startMouseX = 0;
@@ -52,5 +52,4 @@
   onpointerup={stopDrag}
 >
   {room.title}
-  <button onpointerdown={(event) => event.stopPropagation()} onclick={() => onDelete(room.id)}>Delete</button>
 </div>

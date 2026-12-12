@@ -12,25 +12,14 @@
     selectedRoomId,
     onSelectFurniture,
     selectedFurnitureId,
-    onDeselect,
     onMoveRoom,
     onMoveFurniture,
-    onDeleteRoom,
-    onDeleteFurniture,
   } = $props();
-
-  function handleFloorClick(event) {
-    if (event.target === event.currentTarget) {
-      onDeselect();
-    }
-  }
 </script>
 
 <div
   class="floorplan"
-  role="application"
   style="background-size: {GRID_LINE_DISTANCE * SCALE}px {GRID_LINE_DISTANCE * SCALE}px"
-  onpointerdown={handleFloorClick}
 >
   {#each rooms as room (room.id)}
     <Room
@@ -38,7 +27,6 @@
       isSelected={room.id === selectedRoomId}
       onSelect={onSelectRoom}
       onMove={onMoveRoom}
-      onDelete={onDeleteRoom}
     />
   {/each}
 
@@ -48,7 +36,6 @@
       isSelected={item.id === selectedFurnitureId}
       onSelect={onSelectFurniture}
       onMove={onMoveFurniture}
-      onDelete={onDeleteFurniture}
     />
   {/each}
 </div>

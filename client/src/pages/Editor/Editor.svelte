@@ -6,6 +6,7 @@
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
   import FurnitureCatalog from "../../components/FurnitureCatalog/FurnitureCatalog.svelte";
+  import SelectionPanel from "../../components/SelectionPanel/SelectionPanel.svelte";
 
   const { projectId } = $props();
 
@@ -15,6 +16,9 @@
 
   let selectedRoomId = $state(null);
   let selectedFurnitureId = $state(null);
+
+  let lengthInput = $state(0);
+  let widthInput = $state(0);
 
   onMount(async () => {
     const sessionResult = await fetchGet("/api/auth/session");
@@ -55,11 +59,19 @@
   function selectRoom(id) {
     selectedRoomId = id;
     selectedFurnitureId = null;
+
+    const foundRoom = rooms.find((room) => room.id === selectedRoomId);
+    lengthInput = foundRoom.length;
+    widthInput = foundRoom.width;
   }
 
   function selectFurniture(id) {
     selectedFurnitureId = id;
     selectedRoomId = null;
+
+    const foundFurniture = furniture.find((item) => item.id === selectedFurnitureId);
+    lengthInput = foundFurniture.length;
+    widthInput = foundFurniture.width;
   }
 
   function deselect() {
@@ -87,6 +99,26 @@
     }
   }
 
+  async function resizeRoom(id, length, width) {
+    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { length: length, width: width });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      rooms = rooms.map((room) => (room.id === id ? result.data : room));
+    }
+  }
+
+  async function resizeFurniture(id, length, width) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { length: length, width: width });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.map((item) => (item.id === id ? result.data : item));
+    }
+  }
+
   async function deleteRoom(id) {
     const result = await fetchDelete(`/api/projects/${projectId}/rooms/${id}`);
 
@@ -96,6 +128,7 @@
       rooms = rooms.filter((room) => room.id !== id);
       toast.success("Room deleted");
     }
+    selectedRoomId = null;
   }
 
   async function deleteFurniture(id) {
@@ -107,6 +140,7 @@
       furniture = furniture.filter((item) => item.id !== id);
       toast.success("Furniture deleted");
     }
+    selectedFurnitureId = null;
   }
 </script>
 
@@ -125,6 +159,26 @@
   <ProjectList />
 {/if}
 
+{#if selectedRoomId}
+  <SelectionPanel
+    bind:lengthInput
+    bind:widthInput
+    item={rooms.find((room) => room.id === selectedRoomId)}
+    onDelete={deleteRoom}
+    onClose={deselect}
+    onResize={resizeRoom}
+  />
+{:else if selectedFurnitureId}
+  <SelectionPanel
+    bind:lengthInput
+    bind:widthInput
+    item={furniture.find((item) => item.id === selectedFurnitureId)}
+    onDelete={deleteFurniture}
+    onClose={deselect}
+    onResize={resizeFurniture}
+  />
+{/if}
+
 <Floorplan
   {rooms}
   {furniture}
@@ -132,9 +186,6 @@
   {selectedFurnitureId}
   onSelectRoom={selectRoom}
   onSelectFurniture={selectFurniture}
-  onDeselect={deselect}
   onMoveRoom={moveRoom}
   onMoveFurniture={moveFurniture}
-  onDeleteRoom={deleteRoom}
-  onDeleteFurniture={deleteFurniture}
 />
