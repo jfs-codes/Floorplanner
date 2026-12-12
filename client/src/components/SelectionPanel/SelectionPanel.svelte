@@ -10,6 +10,7 @@
     onSavePreset,
     onPreviewTitle,
     onRename,
+    onPreviewSize,
     onResize,
     onRotate,
     onDelete,
@@ -25,10 +26,22 @@
     onchange={() => onRename(item.id, titleInput)}
   />
 
-  <label>Length in cm <input type="number" bind:value={lengthInput} /></label>
-  <label>Width in cm <input type="number" bind:value={widthInput} /></label>
-
-  <button onclick={() => onResize(item.id, lengthInput, widthInput)}>Save size</button>
+  <label>
+    Length in cm <input
+      type="number"
+      bind:value={lengthInput}
+      oninput={() => onPreviewSize(item.id, lengthInput, widthInput)}
+      onchange={() => onResize(item.id, lengthInput, widthInput)}
+    />
+  </label>
+  <label>
+    Width in cm <input
+      type="number"
+      bind:value={widthInput}
+      oninput={() => onPreviewSize(item.id, lengthInput, widthInput)}
+      onchange={() => onResize(item.id, lengthInput, widthInput)}
+    />
+  </label>
 
   {#if onRotate}
     <button onclick={() => onRotate(item.id, rotate(item.rotation))}>Rotate 90°</button>

@@ -158,6 +158,24 @@
     }
   }
 
+  function previewRoomSize(id, length, width) {
+    const foundRoom = rooms.find((room) => room.id === id);
+
+    if (length > 0 && width > 0) {
+      foundRoom.length = length;
+      foundRoom.width = width;
+    }
+  }
+
+  function previewFurnitureSize(id, length, width) {
+    const foundFurniture = furniture.find((item) => item.id === id);
+
+    if (length > 0 && width > 0) {
+      foundFurniture.length = length;
+      foundFurniture.width = width;
+    }
+  }
+
   async function resizeRoom(id, length, width) {
     const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { length: length, width: width });
 
@@ -256,6 +274,7 @@
         item={rooms.find((room) => room.id === selectedRoomId)}
         onPreviewTitle={previewRoomTitle}
         onRename={renameRoom}
+        onPreviewSize={previewRoomSize}
         onResize={resizeRoom}
         onClose={deselect}
         onDelete={deleteRoom}
@@ -269,6 +288,7 @@
         onSavePreset={savePreset}
         onPreviewTitle={previewFurnitureTitle}
         onRename={renameFurniture}
+        onPreviewSize={previewFurnitureSize}
         onResize={resizeFurniture}
         onRotate={rotateFurniture}
         onClose={deselect}
