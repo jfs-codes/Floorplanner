@@ -52,3 +52,14 @@
   border: none;
   cursor: pointer;
 }
+
+.project-title {
+    position: absolute;
+    top: 1rem;
+    z-index: 10;
+    left: 50%;
+    font-size: 1.5rem;
+    background-color: tan;
+    padding: 0 1.25rem;
+    border-radius: 1.75rem;
+}

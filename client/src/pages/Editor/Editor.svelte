@@ -12,7 +12,7 @@
   const { projectId } = $props();
 
   let isLoggedIn = $state(false);
-  let isCatalogOpen = $state(true);
+  let isCatalogOpen = $state(false);
   let rooms = $state([]);
   let furniture = $state([]);
 
@@ -176,7 +176,7 @@
   {/if}
   <main class="editor-main">
     {#if projectId}
-      <h1>Project {projectId}</h1>
+      <h1 class="project-title">Project {projectId}</h1>
     {:else}
       <h1>New Project</h1>
     {/if}
