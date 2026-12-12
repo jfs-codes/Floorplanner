@@ -64,6 +64,22 @@
     }
   }
 
+  async function savePreset(item) {
+    const result = await fetchPost(`/api/furniture-presets`, {
+      title: item.title,
+      color: item.color,
+      type: item.type,
+      length: item.length,
+      width: item.width,
+    });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      toast.success("Preset saved");
+    }
+  }
+
   function selectRoom(id) {
     selectedRoomId = id;
     selectedFurnitureId = null;
@@ -168,6 +184,7 @@
 
 <div class="editor">
   <Header {isLoggedIn} />
+
   {#if projectId}
     <aside class="catalog-sidebar" class:open={isCatalogOpen}>
       {#if isCatalogOpen}
@@ -177,21 +194,25 @@
         <button class="catalog-button" onclick={toggleCatalog}>Catalog</button>
       {/if}
     </aside>
+
     <button class="add-room-button" onclick={addRoom}>+ Add room</button>
   {/if}
   <main class="editor-main">
     {#if projectId}
       <h1 class="project-title">{project.title}</h1>
+
       <div class="snap-toggle">
         <label class="switch">
           <input type="checkbox" bind:checked={isSnapping} />
           <span class="slider"></span>
         </label>
+
         <span>Snap to grid</span>
       </div>
     {:else}
       <h1 class="project-title">New Project</h1>
     {/if}
+
     {#if selectedRoomId}
       <SelectionPanel
         bind:lengthInput
@@ -206,10 +227,11 @@
         bind:lengthInput
         bind:widthInput
         item={furniture.find((item) => item.id === selectedFurnitureId)}
-        onDelete={deleteFurniture}
-        onClose={deselect}
+        onSavePreset={savePreset}
         onResize={resizeFurniture}
         onRotate={rotateFurniture}
+        onClose={deselect}
+        onDelete={deleteFurniture}
       />
     {/if}
     <Floorplan
