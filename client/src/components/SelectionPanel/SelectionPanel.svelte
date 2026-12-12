@@ -4,9 +4,12 @@
 
   let {
     item,
+    titleInput = $bindable(),
     lengthInput = $bindable(),
     widthInput = $bindable(),
     onSavePreset,
+    onPreviewTitle,
+    onRename,
     onResize,
     onRotate,
     onDelete,
@@ -15,7 +18,12 @@
 </script>
 
 <div class="selection-panel">
-  <h3>{item.title}</h3>
+  <input
+    class="title-input"
+    bind:value={titleInput}
+    oninput={() => onPreviewTitle(item.id, titleInput)}
+    onchange={() => onRename(item.id, titleInput)}
+  />
 
   <label>Length in cm <input type="number" bind:value={lengthInput} /></label>
   <label>Width in cm <input type="number" bind:value={widthInput} /></label>

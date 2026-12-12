@@ -23,6 +23,7 @@
   let selectedRoomId = $state(null);
   let selectedFurnitureId = $state(null);
 
+  let titleInput = $state("");
   let lengthInput = $state(0);
   let widthInput = $state(0);
 
@@ -85,6 +86,7 @@
     selectedFurnitureId = null;
 
     const foundRoom = rooms.find((room) => room.id === selectedRoomId);
+    titleInput = foundRoom.title;
     lengthInput = foundRoom.length;
     widthInput = foundRoom.width;
   }
@@ -94,6 +96,7 @@
     selectedRoomId = null;
 
     const foundFurniture = furniture.find((item) => item.id === selectedFurnitureId);
+    titleInput = foundFurniture.title;
     lengthInput = foundFurniture.length;
     widthInput = foundFurniture.width;
   }
@@ -115,6 +118,38 @@
 
   async function moveFurniture(id, x, y) {
     const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { x_position: x, y_position: y });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.map((item) => (item.id === id ? result.data : item));
+    }
+  }
+
+  function previewRoomTitle(id, title) {
+    const foundRoom = rooms.find((room) => room.id === id);
+
+    foundRoom.title = title;
+  }
+
+  function previewFurnitureTitle(id, title) {
+    const foundFurniture = furniture.find((item) => item.id === id);
+
+    foundFurniture.title = title;
+  }
+
+  async function renameRoom(id, title) {
+    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { title: title });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      rooms = rooms.map((room) => (room.id === id ? result.data : room));
+    }
+  }
+
+  async function renameFurniture(id, title) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { title: title });
 
     if (!result.data) {
       toast.error(result.errorMessage);
@@ -215,19 +250,25 @@
 
     {#if selectedRoomId}
       <SelectionPanel
+        bind:titleInput
         bind:lengthInput
         bind:widthInput
         item={rooms.find((room) => room.id === selectedRoomId)}
-        onDelete={deleteRoom}
-        onClose={deselect}
+        onPreviewTitle={previewRoomTitle}
+        onRename={renameRoom}
         onResize={resizeRoom}
+        onClose={deselect}
+        onDelete={deleteRoom}
       />
     {:else if selectedFurnitureId}
       <SelectionPanel
+        bind:titleInput
         bind:lengthInput
         bind:widthInput
         item={furniture.find((item) => item.id === selectedFurnitureId)}
         onSavePreset={savePreset}
+        onPreviewTitle={previewFurnitureTitle}
+        onRename={renameFurniture}
         onResize={resizeFurniture}
         onRotate={rotateFurniture}
         onClose={deselect}
