@@ -12,9 +12,12 @@
   const { projectId } = $props();
 
   let isLoggedIn = $state(false);
-  let isCatalogOpen = $state(false);
+
+  let project = $state({});
   let rooms = $state([]);
   let furniture = $state([]);
+
+  let isCatalogOpen = $state(false);
 
   let selectedRoomId = $state(null);
   let selectedFurnitureId = $state(null);
@@ -30,9 +33,11 @@
     }
 
     if (projectId) {
+      const projectResult = await fetchGet(`/api/projects/${projectId}`);
       const roomResult = await fetchGet(`/api/projects/${projectId}/rooms`);
       const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
 
+      project = projectResult.data;
       rooms = roomResult.data;
       furniture = furnitureResult.data;
     }
@@ -175,7 +180,7 @@
   {/if}
   <main class="editor-main">
     {#if projectId}
-      <h1 class="project-title">Project {projectId}</h1>
+      <h1 class="project-title">{project.title}</h1>
     {:else}
       <h1 class="project-title">New Project</h1>
     {/if}

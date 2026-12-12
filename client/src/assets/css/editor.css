@@ -58,6 +58,7 @@
     top: 1rem;
     z-index: 10;
     left: 50%;
+    transform: translateX(-50%);
     font-size: 1.5rem;
     background-color: tan;
     padding: 0 1.25rem;
