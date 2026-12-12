@@ -43,6 +43,7 @@
 <div
   class="room"
   class:selected={isSelected}
+  class:dragging={isDragging}
   role="button"
   tabindex="0"
   style="left: {(room.x_position + offsetX) * SCALE}px; top: {(room.y_position + offsetY) *

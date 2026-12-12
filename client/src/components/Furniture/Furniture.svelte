@@ -43,6 +43,7 @@
 <div
   class="furniture {item.type}"
   class:selected={isSelected}
+  class:dragging={isDragging}
   role="button"
   tabindex="0"
   style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) *

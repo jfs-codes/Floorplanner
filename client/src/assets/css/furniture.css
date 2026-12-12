@@ -3,7 +3,7 @@
   border: 0.1rem solid black;
   user-select: none;
   touch-action: none;
-  cursor: grab;
+  cursor: pointer;
   box-sizing: border-box;
 }
 
@@ -11,4 +11,8 @@
   border-top-right-radius: 100%;
   border-left: 0.25rem solid black;
   border-bottom: none;
+}
+
+.furniture.dragging {
+  cursor: grabbing;
 }

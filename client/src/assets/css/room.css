@@ -3,6 +3,10 @@
     border: 0.1rem solid black;
     user-select: none;
     touch-action: none;
-    cursor: grab;
+    cursor: pointer;
     box-sizing: border-box;
+}
+
+.room.dragging {
+    cursor: grabbing;
 }

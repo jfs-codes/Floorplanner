@@ -53,6 +53,7 @@
 
 <div
   class="floorplan"
+  class:panning={isPanning}
   role="application"
   style="background-size: {GRID_LINE_DISTANCE * SCALE}px {GRID_LINE_DISTANCE *
     SCALE}px; background-position: {panX}px {panY}px;"
