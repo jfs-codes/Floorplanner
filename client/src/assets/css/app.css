@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/Nunito-VariableFont_wght.ttf");
+}
+
+:root {
+  --background: #f4f6f5;
+  --surface: #ffffff;
+  --border: #dce4e1;
+  --text: #1e2b28;
+  --text-muted: #5f6f6b;
+  --primary: #2e5e56;
+  --primary-text: #ffffff;
+  --primary-soft: #e3eeeb;
+  --accent: #6d9c91;
+  --highlight: #C46A3A;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  font-family: Nunito, sans-serif;
+  color: var(--text);
+}
+
+.button {
+  background-color: var(--accent);
+  border: 0.1rem solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--background);
+}
+
+button,
+input {
+  font-family: inherit;
+}

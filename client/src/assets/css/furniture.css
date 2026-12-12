@@ -1,6 +1,6 @@
 .furniture {
   position: absolute;
-  border: 0.1rem solid black;
+  border: 0.1rem solid var(--text-muted);
   user-select: none;
   touch-action: none;
   cursor: pointer;
@@ -9,7 +9,7 @@
 
 .door {
   border-top-right-radius: 100%;
-  border-left: 0.25rem solid black;
+  border-left: 0.25rem solid var(--primary);
   border-bottom: none;
 }
 

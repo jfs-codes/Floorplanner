@@ -1,14 +1,15 @@
 .floorplan {
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   position: relative;
   height: 100%;
   cursor: grab;
+  background-color: var(--background);
 }
 
 .selected {
-  outline: 0.2rem solid #2563eb;
+  outline: 0.2rem solid var(--accent);
 }
 
 .panning {

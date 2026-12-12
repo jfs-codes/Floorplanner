@@ -5,10 +5,12 @@
     top: 6rem;
     right: 1rem;
     z-index: 10;
-    background-color: tan;
+    background-color: var(--surface);
     padding: 1rem;
+    border: 0.1rem solid var(--border);
     border-radius: 1rem;
     gap: 0.5rem;
+    color: var(--text);
 }
 
 .selection-panel h3 {

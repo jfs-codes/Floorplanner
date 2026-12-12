@@ -6,11 +6,16 @@
 }
 
 .header button {
-  background-color: tan;
+  background-color: var(--surface);
   height: 3.5rem;
   padding: 0 1.25rem;
   border-radius: 1.75rem;
   overflow: hidden;
   border: none;
   cursor: pointer;
+  border: 0.1rem solid var(--border);
+}
+
+.header button:hover {
+  background-color: var(--accent);
 }
