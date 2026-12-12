@@ -1,5 +1,7 @@
 <script>
-  let { item, lengthInput = $bindable(), widthInput = $bindable(), onResize, onDelete, onClose } = $props();
+  import { rotate } from "../../util/rotate.js";
+
+  let { item, lengthInput = $bindable(), widthInput = $bindable(), onResize, onRotate, onDelete, onClose } = $props();
 </script>
 
 <div class="selection-panel">
@@ -7,6 +9,9 @@
   <label>Length in cm <input type="number" bind:value={lengthInput} /></label>
   <label>Width in cm <input type="number" bind:value={widthInput} /></label>
   <button onclick={() => onResize(item.id, lengthInput, widthInput)}>Save size</button>
+  {#if onRotate}
+    <button onclick={() => onRotate(item.id, rotate(item.rotation))}>Rotate 90°</button>
+  {/if}
   <button onclick={() => onDelete(item.id)}>Delete</button>
   <button onclick={onClose}>Close</button>
 </div>

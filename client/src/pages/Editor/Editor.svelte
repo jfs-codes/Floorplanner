@@ -119,6 +119,16 @@
     }
   }
 
+  async function rotateFurniture(id, rotation) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { rotation: rotation });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      furniture = furniture.map((item) => (item.id === id ? result.data : item));
+    }
+  }
+
   async function deleteRoom(id) {
     const result = await fetchDelete(`/api/projects/${projectId}/rooms/${id}`);
 
@@ -176,6 +186,7 @@
     onDelete={deleteFurniture}
     onClose={deselect}
     onResize={resizeFurniture}
+    onRotate={rotateFurniture}
   />
 {/if}
 

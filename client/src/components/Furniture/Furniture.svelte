@@ -46,7 +46,8 @@
   role="button"
   tabindex="0"
   style="left: {(item.x_position + offsetX) * SCALE}px; top: {(item.y_position + offsetY) *
-    SCALE}px; width: {item.width * SCALE}px; height: {item.length * SCALE}px; background-color: {item.color}"
+    SCALE}px; width: {item.width * SCALE}px; height: {item.length * SCALE}px; background-color: {item.color}; 
+    transform: rotate({item.rotation}deg);"
   onpointerdown={startDrag}
   onpointermove={drag}
   onpointerup={stopDrag}
