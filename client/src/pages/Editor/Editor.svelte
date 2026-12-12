@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import toast from "svelte-french-toast";
+  import "../../assets/css/editor.css";
   import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
@@ -11,6 +12,7 @@
   const { projectId } = $props();
 
   let isLoggedIn = $state(false);
+  let isCatalogOpen = $state(true);
   let rooms = $state([]);
   let furniture = $state([]);
 
@@ -152,51 +154,66 @@
     }
     selectedFurnitureId = null;
   }
+
+  function toggleCatalog() {
+    isCatalogOpen = !isCatalogOpen;
+  }
 </script>
 
 <Header {isLoggedIn} />
 
-{#if projectId}
-  <h1>Project {projectId}</h1>
-  <button onclick={addRoom}>Add room</button>
-  <FurnitureCatalog onPick={addFurniture} />
-{:else}
-  <h1>New Project</h1>
-{/if}
+<div class="editor">
+  {#if projectId}
+    <aside class="catalog-sidebar" class:open={isCatalogOpen}>
+      {#if isCatalogOpen}
+        <button onclick={toggleCatalog}>X</button>
+        <FurnitureCatalog onPick={addFurniture} />
+      {:else}
+        <button class="catalog-button" onclick={toggleCatalog}>Catalog</button>
+      {/if}
+    </aside>
+    <button class="add-room-button" onclick={addRoom}>+ Add room</button>
+  {/if}
+  <main class="editor-main">
+    {#if projectId}
+      <h1>Project {projectId}</h1>
+    {:else}
+      <h1>New Project</h1>
+    {/if}
+    {#if selectedRoomId}
+      <SelectionPanel
+        bind:lengthInput
+        bind:widthInput
+        item={rooms.find((room) => room.id === selectedRoomId)}
+        onDelete={deleteRoom}
+        onClose={deselect}
+        onResize={resizeRoom}
+      />
+    {:else if selectedFurnitureId}
+      <SelectionPanel
+        bind:lengthInput
+        bind:widthInput
+        item={furniture.find((item) => item.id === selectedFurnitureId)}
+        onDelete={deleteFurniture}
+        onClose={deselect}
+        onResize={resizeFurniture}
+        onRotate={rotateFurniture}
+      />
+    {/if}
+    <Floorplan
+      {rooms}
+      {furniture}
+      {selectedRoomId}
+      {selectedFurnitureId}
+      onSelectRoom={selectRoom}
+      onSelectFurniture={selectFurniture}
+      onMoveRoom={moveRoom}
+      onMoveFurniture={moveFurniture}
+    />
+  </main>
+</div>
 
 {#if isLoggedIn}
   <h2>My Projects</h2>
   <ProjectList />
 {/if}
-
-{#if selectedRoomId}
-  <SelectionPanel
-    bind:lengthInput
-    bind:widthInput
-    item={rooms.find((room) => room.id === selectedRoomId)}
-    onDelete={deleteRoom}
-    onClose={deselect}
-    onResize={resizeRoom}
-  />
-{:else if selectedFurnitureId}
-  <SelectionPanel
-    bind:lengthInput
-    bind:widthInput
-    item={furniture.find((item) => item.id === selectedFurnitureId)}
-    onDelete={deleteFurniture}
-    onClose={deselect}
-    onResize={resizeFurniture}
-    onRotate={rotateFurniture}
-  />
-{/if}
-
-<Floorplan
-  {rooms}
-  {furniture}
-  {selectedRoomId}
-  {selectedFurnitureId}
-  onSelectRoom={selectRoom}
-  onSelectFurniture={selectFurniture}
-  onMoveRoom={moveRoom}
-  onMoveFurniture={moveFurniture}
-/>
