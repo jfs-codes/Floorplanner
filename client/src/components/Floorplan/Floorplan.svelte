@@ -43,8 +43,6 @@
     if (isPanning) {
       panX = startPanX + (event.clientX - startMouseX);
       panY = startPanY + (event.clientY - startMouseY);
-      
-      console.log(panX, panY);
     }
   }
 
@@ -56,21 +54,24 @@
 <div
   class="floorplan"
   role="application"
-  style="background-size: {GRID_LINE_DISTANCE * SCALE}px {GRID_LINE_DISTANCE * SCALE}px"
+  style="background-size: {GRID_LINE_DISTANCE * SCALE}px {GRID_LINE_DISTANCE *
+    SCALE}px; background-position: {panX}px {panY}px;"
   onpointerdown={startPan}
   onpointermove={pan}
   onpointerup={stopPan}
 >
-  {#each rooms as room (room.id)}
-    <Room {room} isSelected={room.id === selectedRoomId} onSelect={onSelectRoom} onMove={onMoveRoom} />
-  {/each}
+  <div style="transform: translate({panX}px, {panY}px);">
+    {#each rooms as room (room.id)}
+      <Room {room} isSelected={room.id === selectedRoomId} onSelect={onSelectRoom} onMove={onMoveRoom} />
+    {/each}
 
-  {#each furniture as item (item.id)}
-    <Furniture
-      {item}
-      isSelected={item.id === selectedFurnitureId}
-      onSelect={onSelectFurniture}
-      onMove={onMoveFurniture}
-    />
-  {/each}
+    {#each furniture as item (item.id)}
+      <Furniture
+        {item}
+        isSelected={item.id === selectedFurnitureId}
+        onSelect={onSelectFurniture}
+        onMove={onMoveFurniture}
+      />
+    {/each}
+  </div>
 </div>
