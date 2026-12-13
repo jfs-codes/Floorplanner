@@ -46,7 +46,7 @@
 
       socket.on("server-sends-furniture", (newFurniture) => {
         furniture.push(newFurniture);
-      })
+      });
 
       socket.on("server-sends-updated-room", (updatedRoom) => {
         rooms = rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room));
@@ -54,6 +54,20 @@
 
       socket.on("server-sends-updated-furniture", (updatedFurniture) => {
         furniture = furniture.map((item) => (item.id === updatedFurniture.id ? updatedFurniture : item));
+      });
+
+      socket.on("server-sends-deleted-room", (deletedRoomId) => {
+        rooms = rooms.filter((room) => room.id !== deletedRoomId);
+        if (selectedRoomId === deletedRoomId) {
+          deselect();
+        }
+      });
+
+      socket.on("server-sends-deleted-furniture", (deletedFurnitureId) => {
+        furniture = furniture.filter((item) => item.id !== deletedFurnitureId);
+        if (selectedFurnitureId === deletedFurnitureId) {
+          deselect();
+        } 
       });
     }
 
@@ -361,6 +375,8 @@
     } else {
       rooms = rooms.filter((room) => room.id !== id);
       toast.success("Room deleted");
+
+      socket.emit("client-deletes-room", { projectId, id });
     }
     selectedRoomId = null;
   }
@@ -373,6 +389,8 @@
     } else {
       furniture = furniture.filter((item) => item.id !== id);
       toast.success("Furniture deleted");
+
+      socket.emit("client-deletes-furniture", { projectId, id });
     }
     selectedFurnitureId = null;
   }

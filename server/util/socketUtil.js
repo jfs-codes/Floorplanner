@@ -26,8 +26,8 @@ export function setUpSockets(io) {
     });
 
     socket.on("client-adds-furniture", (data) => {
-        socket.to("project-" + data.projectId).emit("server-sends-furniture", data.furniture);
-    })
+      socket.to("project-" + data.projectId).emit("server-sends-furniture", data.furniture);
+    });
 
     socket.on("client-updates-room", (data) => {
       socket.to("project-" + data.projectId).emit("server-sends-updated-room", data.room);
@@ -35,6 +35,14 @@ export function setUpSockets(io) {
 
     socket.on("client-updates-furniture", (data) => {
       socket.to("project-" + data.projectId).emit("server-sends-updated-furniture", data.furniture);
+    });
+
+    socket.on("client-deletes-room", (data) => {
+      socket.to("project-" + data.projectId).emit("server-sends-deleted-room", data.id);
+    });
+
+    socket.on("client-deletes-furniture", (data) => {
+      socket.to("project-" + data.projectId).emit("server-sends-deleted-furniture", data.id);
     });
   });
 }
