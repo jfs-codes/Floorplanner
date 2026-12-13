@@ -9,7 +9,7 @@
 
 .catalog-sidebar {
   position: absolute;
-  top: 1rem;
+  top: 5rem;
   left: 1rem;
   z-index: 10;
   background-color: var(--primary);
@@ -131,4 +131,58 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.sharing-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  top: 1rem;
+  right: 8.5rem;
+  z-index: 10;
+  background-color: var(--surface);
+  height: 3.5rem;
+  padding: 0 1.25rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  border: 0.1rem solid var(--border);
+}
+
+.sharing-button:hover {
+  background-color: var(--accent);
+}
+
+.sharing-button img {
+  height: 1.1rem;
+}
+
+.share-form {
+  display: flex;
+  position: absolute;
+  top: 5rem;
+  right: 3.25rem;
+  z-index: 10;
+  background-color: var(--surface);
+  padding: 1rem;
+  border: 0.1rem solid var(--border);
+  border-radius: 1rem;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.share-form input {
+  padding: 0.5rem 0.5rem;
+  border: 0.1rem solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.share-form button {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
 }

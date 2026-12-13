@@ -1,18 +1,39 @@
 .selection-panel {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 6rem;
-    right: 1rem;
-    z-index: 10;
-    background-color: var(--surface);
-    padding: 1rem;
-    border: 0.1rem solid var(--border);
-    border-radius: 1rem;
-    gap: 0.5rem;
-    color: var(--text);
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 10rem;
+  right: 1rem;
+  z-index: 10;
+  background-color: var(--surface);
+  padding: 1rem;
+  border: 0.1rem solid var(--border);
+  border-radius: 1rem;
+  gap: 0.5rem;
+  color: var(--text);
 }
 
 .selection-panel h3 {
-    margin: 0;
+  margin: 0;
+}
+
+.selection-panel button {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.selection-panel input {
+  padding: 0.2rem 0.2rem;
+  border: 0.1rem solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.selection-panel input[type="color"] {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
 }

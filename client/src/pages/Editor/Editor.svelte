@@ -217,12 +217,12 @@
   <Header {isLoggedIn} />
 
   {#if projectId}
-    <button class="sharing-button" onclick={toggleSharing}>Share</button>
+    <button class="sharing-button" onclick={toggleSharing}><img src="/icons/share.svg" alt="" />Share</button>
   {/if}
 
   {#if isSharing}
-    <form onsubmit={shareProject}>
-      <input type="email" bind:value={shareEmailInput} />
+    <form class="share-form" onsubmit={shareProject}>
+      <input type="email" bind:value={shareEmailInput} placeholder="name@example.com" />
       <button>Share</button>
     </form>
   {/if}
