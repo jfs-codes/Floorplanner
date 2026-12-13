@@ -28,7 +28,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS rooms (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled room',
-    color TEXT NOT NULL DEFAULT '#a3b18a',
+    color TEXT NOT NULL DEFAULT '#EEF3F1',
     length REAL NOT NULL DEFAULT 400,
     width REAL NOT NULL DEFAULT 300,
     x_position REAL NOT NULL,
@@ -40,7 +40,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS furniture (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
-    color TEXT NOT NULL DEFAULT '#b08968',
+    color TEXT NOT NULL DEFAULT '#DDE5E2',
     type TEXT NOT NULL DEFAULT 'furniture' CHECK( type IN ('furniture', 'door', 'window') ),
     length REAL NOT NULL,
     width REAL NOT NULL,
@@ -54,7 +54,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS furniture_presets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL DEFAULT 'Untitled furniture',
-    color TEXT NOT NULL DEFAULT '#b08968',
+    color TEXT NOT NULL DEFAULT '#DDE5E2',
     type TEXT NOT NULL DEFAULT 'furniture' CHECK( type IN ('furniture', 'door', 'window') ),
     length REAL NOT NULL,
     width REAL NOT NULL,
