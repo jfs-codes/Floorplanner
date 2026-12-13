@@ -15,3 +15,23 @@
 .panning {
   cursor: grabbing;
 }
+
+.cursor {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cursor img {
+  height: 1.25rem;
+}
+
+.cursor span {
+  position: absolute;
+  top: 1.1rem;
+  left: 0.9rem;
+  color: var(--primary-text);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  white-space: nowrap;
+}

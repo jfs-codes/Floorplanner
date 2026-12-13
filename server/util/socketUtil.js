@@ -6,6 +6,8 @@ function isInProject(socket, projectId) {
 
 export function setUpSockets(io) {
   io.on("connection", (socket) => {
+    let userEmail;
+
     console.log("Connected to socket " + socket.id);
     socket.on("disconnect", () => {
       console.log("Socket disconnected", socket.id);
@@ -26,6 +28,10 @@ export function setUpSockets(io) {
         .get(data.projectId, session.userId);
 
       if (!isOwner && !sharedProjectFound) return;
+
+      const user = db.prepare("SELECT email FROM users WHERE id = ?;").get(session.userId);
+
+      userEmail = user.email;
 
       socket.join("project-" + data.projectId);
       console.log(socket.id, "joined project", data.projectId);
@@ -64,6 +70,19 @@ export function setUpSockets(io) {
     socket.on("client-deletes-furniture", (data) => {
       if (!isInProject(socket, data.projectId)) return;
       socket.to("project-" + data.projectId).emit("server-sends-deleted-furniture", data.id);
+    });
+
+    socket.on("client-moves-cursor", (data) => {
+      if (!isInProject(socket, data.projectId)) return;
+      socket
+        .to("project-" + data.projectId)
+        .emit("server-sends-cursor", {
+          socketId: socket.id,
+          userId: socket.request.session.userId,
+          email: userEmail,
+          x: data.x,
+          y: data.y,
+        });
     });
   });
 }

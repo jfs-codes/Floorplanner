@@ -283,6 +283,7 @@
       />
     {/if}
     <Floorplan
+      {projectId}
       rooms={$rooms}
       furniture={$furniture}
       {selectedRoomId}

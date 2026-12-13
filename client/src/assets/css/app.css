@@ -13,7 +13,12 @@
   --primary-text: #ffffff;
   --primary-soft: #e3eeeb;
   --accent: #6d9c91;
-  --highlight: #C46A3A;
+  --curso-0: #C46A3A;
+  --cursor-1: #3a7cc4;
+  --cursor-2: #8E44AD;
+  --cursor-3: #D4A017;
+  --cursor-4: #C43A6A;
+  --cursor-5: #2E8B57;
 }
 
 body {

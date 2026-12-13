@@ -1,6 +1,7 @@
 import { socket } from "./socket.js";
 import { rooms } from "../stores/roomsStore.js";
 import { furniture } from "../stores/furnitureStore.js";
+import { cursors } from "../stores/cursorsStore.js";
 
 export function setUpSocketListeners() {
   socket.on("server-sends-room", (newRoom) => {
@@ -27,5 +28,12 @@ export function setUpSocketListeners() {
 
   socket.on("server-sends-deleted-furniture", (deletedFurnitureId) => {
     furniture.update((currentFurniture) => currentFurniture.filter((item) => item.id !== deletedFurnitureId));
+  });
+
+  socket.on("server-sends-cursor", (newCursor) => {
+    cursors.update((currentCursors) => [
+      ...currentCursors.filter((cursor) => cursor.socketId !== newCursor.socketId),
+      newCursor,
+    ]);
   });
 }

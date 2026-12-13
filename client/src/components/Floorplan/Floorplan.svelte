@@ -1,14 +1,17 @@
 <script>
   import "../../assets/css/floorplan.css";
-  import Room from "../Room/Room.svelte";
-  import Furniture from "../Furniture/Furniture.svelte";
   import { GRID_LINE_DISTANCE } from "../../util/grid.js";
   import { SCALE } from "../../util/scale.js";
+  import { socket } from "../../util/socket.js";
+  import { cursors } from "../../stores/cursorsStore.js";
+  import Room from "../Room/Room.svelte";
+  import Furniture from "../Furniture/Furniture.svelte";
 
   const {
     rooms,
     furniture,
     isSnapping,
+    projectId,
     onSelectRoom,
     selectedRoomId,
     onSelectFurniture,
@@ -54,6 +57,19 @@
     }
     isPanning = false;
   }
+
+  function sendCursor(event) {
+    socket.emit("client-moves-cursor", {
+      projectId,
+      x: (event.clientX - panX) / SCALE,
+      y: (event.clientY - panY) / SCALE,
+    });
+  }
+
+  function handlePointerMove(event) {
+    pan(event);
+    sendCursor(event);
+  }
 </script>
 
 <div
@@ -63,7 +79,7 @@
   style="background-size: {GRID_LINE_DISTANCE * SCALE}px {GRID_LINE_DISTANCE *
     SCALE}px; background-position: {panX}px {panY}px;"
   onpointerdown={startPan}
-  onpointermove={pan}
+  onpointermove={handlePointerMove}
   onpointerup={stopPan}
 >
   <div style="transform: translate({panX}px, {panY}px);">
@@ -79,6 +95,17 @@
         onSelect={onSelectFurniture}
         onMove={onMoveFurniture}
       />
+    {/each}
+
+    {#each $cursors as cursor (cursor.socketId)}
+      <div
+        class="cursor"
+        style="left: {cursor.x * SCALE}px; top: {cursor.y *
+          SCALE}px;"
+      >
+        <img src="/icons/mouse-pointer-2.svg" alt="" />
+        <span style="background-color: var(--cursor-{cursor.userId % 6});">{cursor.email}</span>
+      </div>
     {/each}
   </div>
 </div>
