@@ -20,6 +20,9 @@
 
   let project = $state({});
 
+  let isSharing = $state(false);
+  let shareEmailInput = $state("");
+
   let isCatalogOpen = $state(false);
   let isSnapping = $state(true);
 
@@ -185,10 +188,38 @@
   function toggleCatalog() {
     isCatalogOpen = !isCatalogOpen;
   }
+
+  function toggleSharing() {
+    isSharing = !isSharing;
+  }
+
+  async function shareProject(event) {
+    event.preventDefault();
+
+    const result = await fetchPost(`/api/projects/${projectId}/collaborators`, { email: shareEmailInput });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      toast.success("Project shared with " + result.data.email);
+      shareEmailInput = "";
+    }
+  }
 </script>
 
 <div class="editor">
   <Header {isLoggedIn} />
+
+  {#if projectId}
+    <button class="sharing-button" onclick={toggleSharing}>Share</button>
+  {/if}
+
+  {#if isSharing}
+    <form onsubmit={shareProject}>
+      <input type="email" bind:value={shareEmailInput} />
+      <button>Share</button>
+    </form>
+  {/if}
 
   <aside class="catalog-sidebar" class:open={isCatalogOpen}>
     {#if isCatalogOpen}
