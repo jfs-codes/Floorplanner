@@ -1,11 +1,11 @@
 <script>
   import { onMount } from "svelte";
-  import io from "socket.io-client";
   import { navigate } from "svelte-routing";
   import toast from "svelte-french-toast";
   import "../../assets/css/editor.css";
-  import { BASE_URL } from "../../util/fetch.js";
+  import { socket } from "../../util/socket.js";
   import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
+  import { rooms } from "../../stores/roomsStore.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
@@ -14,12 +14,9 @@
 
   const { projectId } = $props();
 
-  let socket;
-
   let isLoggedIn = $state(false);
 
   let project = $state({});
-  let rooms = $state([]);
   let furniture = $state([]);
 
   let isCatalogOpen = $state(false);
@@ -35,13 +32,11 @@
   let colorInput = $state("");
 
   onMount(async () => {
-    socket = io(BASE_URL, { withCredentials: true });
-
     if (projectId) {
       socket.emit("client-joins-project", { projectId });
 
       socket.on("server-sends-room", (newRoom) => {
-        rooms.push(newRoom);
+        rooms.set([...$rooms, newRoom]);
       });
 
       socket.on("server-sends-furniture", (newFurniture) => {
@@ -54,7 +49,7 @@
       });
 
       socket.on("server-sends-updated-room", (updatedRoom) => {
-        rooms = rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room));
+        rooms.set($rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room)));
       });
 
       socket.on("server-sends-updated-furniture", (updatedFurniture) => {
@@ -62,7 +57,7 @@
       });
 
       socket.on("server-sends-deleted-room", (deletedRoomId) => {
-        rooms = rooms.filter((room) => room.id !== deletedRoomId);
+        rooms.set($rooms.filter((room) => room.id !== deletedRoomId));
         if (selectedRoomId === deletedRoomId) {
           deselect();
         }
@@ -84,12 +79,11 @@
 
     if (projectId) {
       const projectResult = await fetchGet(`/api/projects/${projectId}`);
-      const roomResult = await fetchGet(`/api/projects/${projectId}/rooms`);
+      await rooms.load(projectId);
       const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
 
       project = projectResult.data;
       projectTitleInput = project.title;
-      rooms = roomResult.data;
       furniture = furnitureResult.data;
     }
   });
@@ -98,7 +92,7 @@
     selectedRoomId = id;
     selectedFurnitureId = null;
 
-    const foundRoom = rooms.find((room) => room.id === selectedRoomId);
+    const foundRoom = $rooms.find((room) => room.id === selectedRoomId);
     itemTitleInput = foundRoom.title;
     lengthInput = foundRoom.length;
     widthInput = foundRoom.width;
@@ -146,16 +140,7 @@
       }
       return;
     }
-
-    const result = await fetchPost(`/api/projects/${projectId}/rooms`, {});
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms.push(result.data);
-
-      socket.emit("client-adds-room", { projectId, room: result.data });
-    }
+    rooms.add();
   }
 
   async function addFurniture(presetId) {
@@ -224,20 +209,8 @@
     }
   }
 
-  async function moveRoom(id, x, y) {
-    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { x_position: x, y_position: y });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms = rooms.map((room) => (room.id === id ? result.data : room));
-
-      socket.emit("client-updates-room", { projectId, room: result.data });
-    }
-  }
-
-  async function moveFurniture(id, x, y) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { x_position: x, y_position: y });
+  async function updateFurniture(id, changes) {
+    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, changes);
 
     if (!result.data) {
       toast.error(result.errorMessage);
@@ -248,143 +221,12 @@
     }
   }
 
-  function previewRoomTitle(id, title) {
-    const foundRoom = rooms.find((room) => room.id === id);
-
-    foundRoom.title = title;
-  }
-
-  function previewFurnitureTitle(id, title) {
-    const foundFurniture = furniture.find((item) => item.id === id);
-
-    foundFurniture.title = title;
-  }
-
-  async function renameRoom(id, title) {
-    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { title: title });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms = rooms.map((room) => (room.id === id ? result.data : room));
-
-      socket.emit("client-updates-room", { projectId, room: result.data });
-    }
-  }
-
-  async function renameFurniture(id, title) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { title: title });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.map((item) => (item.id === id ? result.data : item));
-
-      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
-    }
-  }
-
-  function previewRoomSize(id, length, width) {
-    const foundRoom = rooms.find((room) => room.id === id);
-
-    if (length > 0 && width > 0) {
-      foundRoom.length = length;
-      foundRoom.width = width;
-    }
-  }
-
-  function previewFurnitureSize(id, length, width) {
-    const foundFurniture = furniture.find((item) => item.id === id);
-
-    if (length > 0 && width > 0) {
-      foundFurniture.length = length;
-      foundFurniture.width = width;
-    }
-  }
-
-  async function resizeRoom(id, length, width) {
-    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { length: length, width: width });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms = rooms.map((room) => (room.id === id ? result.data : room));
-
-      socket.emit("client-updates-room", { projectId, room: result.data });
-    }
-  }
-
-  async function resizeFurniture(id, length, width) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { length: length, width: width });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.map((item) => (item.id === id ? result.data : item));
-
-      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
-    }
-  }
-
-  function previewRoomColor(id, color) {
-    const foundRoom = rooms.find((room) => room.id === id);
-
-    foundRoom.color = color;
-  }
-
-  async function recolorRoom(id, color) {
-    const result = await fetchPatch(`/api/projects/${projectId}/rooms/${id}`, { color: color });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms = rooms.map((room) => (room.id === id ? result.data : room));
-
-      socket.emit("client-updates-room", { projectId, room: result.data });
-    }
-  }
-
-  function previewFurnitureColor(id, color) {
-    const foundFurniture = furniture.find((item) => item.id === id);
-
-    foundFurniture.color = color;
-  }
-
-  async function recolorFurniture(id, color) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { color: color });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.map((item) => (item.id === id ? result.data : item));
-
-      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
-    }
-  }
-
-  async function rotateFurniture(id, rotation) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, { rotation: rotation });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.map((item) => (item.id === id ? result.data : item));
-
-      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
-    }
+  function previewFurniture(id, changes) {
+    furniture = furniture.map((item) => (item.id === id ? { ...item, ...changes } : item));
   }
 
   async function deleteRoom(id) {
-    const result = await fetchDelete(`/api/projects/${projectId}/rooms/${id}`);
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      rooms = rooms.filter((room) => room.id !== id);
-      toast.success("Room deleted");
-
-      socket.emit("client-deletes-room", { projectId, id });
-    }
+    await rooms.remove(id);
     selectedRoomId = null;
   }
 
@@ -444,13 +286,9 @@
         bind:lengthInput
         bind:widthInput
         bind:colorInput
-        item={rooms.find((room) => room.id === selectedRoomId)}
-        onPreviewTitle={previewRoomTitle}
-        onRename={renameRoom}
-        onPreviewSize={previewRoomSize}
-        onResize={resizeRoom}
-        onPreviewColor={previewRoomColor}
-        onRecolor={recolorRoom}
+        item={$rooms.find((room) => room.id === selectedRoomId)}
+        onPreview={rooms.preview}
+        onUpdate={rooms.edit}
         onClose={deselect}
         onDelete={deleteRoom}
       />
@@ -461,28 +299,24 @@
         bind:widthInput
         bind:colorInput
         item={furniture.find((item) => item.id === selectedFurnitureId)}
+        isFurniture={true}
         onSavePreset={savePreset}
-        onPreviewTitle={previewFurnitureTitle}
-        onRename={renameFurniture}
-        onPreviewSize={previewFurnitureSize}
-        onResize={resizeFurniture}
-        onPreviewColor={previewFurnitureColor}
-        onRecolor={recolorFurniture}
-        onRotate={rotateFurniture}
+        onPreview={previewFurniture}
+        onUpdate={updateFurniture}
         onClose={deselect}
         onDelete={deleteFurniture}
       />
     {/if}
     <Floorplan
-      {rooms}
+      rooms={$rooms}
       {furniture}
       {selectedRoomId}
       {selectedFurnitureId}
       {isSnapping}
       onSelectRoom={selectRoom}
       onSelectFurniture={selectFurniture}
-      onMoveRoom={moveRoom}
-      onMoveFurniture={moveFurniture}
+      onMoveRoom={rooms.edit}
+      onMoveFurniture={updateFurniture}
       onDeselect={deselect}
     />
   </main>

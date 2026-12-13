@@ -32,9 +32,10 @@
 
     if (offsetX !== 0 || offsetY !== 0) {
       await onMove(
-        item.id,
-        isSnapping ? snapToGrid(item.x_position + offsetX) : item.x_position + offsetX,
-        isSnapping ? snapToGrid(item.y_position + offsetY) : item.y_position + offsetY,
+        item.id, {
+        x_position: isSnapping ? snapToGrid(item.x_position + offsetX) : item.x_position + offsetX,
+        y_position: isSnapping ? snapToGrid(item.y_position + offsetY) : item.y_position + offsetY,
+        }
       );
     } else {
       onSelect(item.id);

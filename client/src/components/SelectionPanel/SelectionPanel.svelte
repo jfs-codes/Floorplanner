@@ -9,13 +9,9 @@
     widthInput = $bindable(),
     colorInput = $bindable(),
     onSavePreset,
-    onPreviewTitle,
-    onRename,
-    onPreviewSize,
-    onResize,
-    onPreviewColor,
-    onRecolor,
-    onRotate,
+    isFurniture,
+    onPreview,
+    onUpdate,
     onDelete,
     onClose,
   } = $props();
@@ -25,39 +21,41 @@
   <input
     class="title-input"
     bind:value={itemTitleInput}
-    oninput={() => onPreviewTitle(item.id, itemTitleInput)}
-    onchange={() => onRename(item.id, itemTitleInput)}
+    oninput={() => onPreview(item.id, { title: itemTitleInput })}
+    onchange={() => onUpdate(item.id, { title: itemTitleInput })}
   />
 
   <label>
     Length in cm <input
       type="number"
       bind:value={lengthInput}
-      oninput={() => onPreviewSize(item.id, lengthInput, widthInput)}
-      onchange={() => onResize(item.id, lengthInput, widthInput)}
+      oninput={() => {
+        if (lengthInput > 0 && widthInput > 0) onPreview(item.id, { length: lengthInput, width: widthInput });
+      }}
+      onchange={() => onUpdate(item.id, { length: lengthInput, width: widthInput })}
     />
   </label>
   <label>
     Width in cm <input
       type="number"
       bind:value={widthInput}
-      oninput={() => onPreviewSize(item.id, lengthInput, widthInput)}
-      onchange={() => onResize(item.id, lengthInput, widthInput)}
+      oninput={() => {
+        if (lengthInput > 0 && widthInput > 0) onPreview(item.id, { length: lengthInput, width: widthInput });
+      }}
+      onchange={() => onUpdate(item.id, { length: lengthInput, width: widthInput })}
     />
   </label>
 
   <input
     type="color"
     bind:value={colorInput}
-    oninput={() => onPreviewColor(item.id, colorInput)}
-    onchange={() => onRecolor(item.id, colorInput)}
+    oninput={() => onPreview(item.id, { color: colorInput })}
+    onchange={() => onUpdate(item.id, { color: colorInput })}
   />
 
-  {#if onRotate}
-    <button onclick={() => onRotate(item.id, rotate(item.rotation))}>Rotate 90°</button>
-  {/if}
+  {#if isFurniture}
+    <button onclick={() => onUpdate(item.id, { rotation: rotate(item.rotation) })}>Rotate 90°</button>
 
-  {#if onSavePreset}
     <button onclick={() => onSavePreset(item)}>Save preset</button>
   {/if}
 

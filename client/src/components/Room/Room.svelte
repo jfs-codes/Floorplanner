@@ -31,11 +31,10 @@
     isDragging = false;
 
     if (offsetX !== 0 || offsetY !== 0) {
-      await onMove(
-        room.id,
-        isSnapping ? snapToGrid(room.x_position + offsetX) : room.x_position + offsetX,
-        isSnapping ? snapToGrid(room.y_position + offsetY) : room.y_position + offsetY,
-      );
+      await onMove(room.id, {
+        x_position: isSnapping ? snapToGrid(room.x_position + offsetX) : room.x_position + offsetX,
+        y_position: isSnapping ? snapToGrid(room.y_position + offsetY) : room.y_position + offsetY,
+      });
     } else {
       onSelect(room.id);
     }

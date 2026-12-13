@@ -26,7 +26,7 @@
 <ul>
   {#each projects as project (project.id) }
     <li>
-      <button onclick={() => (location.href = `projects/${project.id}`)}>{project.title}</button>
+      <button onclick={() => (location.href = `/projects/${project.id}`)}>{project.title}</button>
       <button onclick={() => deleteProject(project.id)}>Delete</button>
     </li>
   {/each}
