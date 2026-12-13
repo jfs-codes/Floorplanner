@@ -16,6 +16,9 @@ function roomsCustomStore() {
     load: async (projectId) => {
       currentProjectId = projectId;
       const roomResult = await fetchGet(`/api/projects/${projectId}/rooms`);
+
+      if(!roomResult) return;
+      
       set(roomResult.data);
     },
 

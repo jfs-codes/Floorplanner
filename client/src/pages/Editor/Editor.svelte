@@ -55,11 +55,17 @@
 
     if (projectId) {
       const projectResult = await fetchGet(`/api/projects/${projectId}`);
-      await rooms.load(projectId);
-      await furniture.load(projectId);
+
+      if (!projectResult.data) {
+        toast.error(result.errorMessage);
+        return;
+      }
 
       project = projectResult.data;
       projectTitleInput = project.title;
+
+      await rooms.load(projectId);
+      await furniture.load(projectId);
     }
   });
 
