@@ -40,9 +40,21 @@
     if (projectId) {
       socket.emit("client-joins-project", { projectId });
 
+      socket.on("server-sends-room", (newRoom) => {
+        rooms.push(newRoom);
+      });
+
+      socket.on("server-sends-furniture", (newFurniture) => {
+        furniture.push(newFurniture);
+      })
+
       socket.on("server-sends-updated-room", (updatedRoom) => {
         rooms = rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room));
-      })
+      });
+
+      socket.on("server-sends-updated-furniture", (updatedFurniture) => {
+        furniture = furniture.map((item) => (item.id === updatedFurniture.id ? updatedFurniture : item));
+      });
     }
 
     const sessionResult = await fetchGet("/api/auth/session");
@@ -122,6 +134,8 @@
       toast.error(result.errorMessage);
     } else {
       rooms.push(result.data);
+
+      socket.emit("client-adds-room", { projectId, room: result.data });
     }
   }
 
@@ -147,6 +161,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture.push(result.data);
+
+      socket.emit("client-adds-furniture", { projectId, furniture: result.data });
     }
   }
 
@@ -206,6 +222,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
+
+      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
     }
   }
 
@@ -240,6 +258,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
+
+      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
     }
   }
 
@@ -280,6 +300,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
+
+      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
     }
   }
 
@@ -314,6 +336,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
+
+      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
     }
   }
 
@@ -324,6 +348,8 @@
       toast.error(result.errorMessage);
     } else {
       furniture = furniture.map((item) => (item.id === id ? result.data : item));
+
+      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
     }
   }
 
