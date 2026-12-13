@@ -10,6 +10,7 @@ import projectsRouter from "./routers/api/projectsRouter.js";
 import roomsRouter from "./routers/api/roomsRouter.js";
 import furnitureRouter from "./routers/api/furnitureRouter.js";
 import furniturePresetsRouter from "./routers/api/furniturePresetsRouter.js";
+import collaboratorsRouter from "./routers/api/collaboratorsRouter.js";
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use(projectsRouter);
 app.use(roomsRouter);
 app.use(furnitureRouter);
 app.use(furniturePresetsRouter);
+app.use(collaboratorsRouter);
 
 const server = http.createServer(app);
 
