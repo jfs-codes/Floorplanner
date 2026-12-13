@@ -3,8 +3,9 @@
   import { navigate } from "svelte-routing";
   import toast from "svelte-french-toast";
   import "../../assets/css/editor.css";
-  import { socket } from "../../util/socket.js";
   import { fetchGet, fetchPatch, fetchPost } from "../../util/fetch.js";
+  import { socket } from "../../util/socket.js";
+  import { setUpSocketListeners } from "../../util/socketListeners.js";
   import { rooms } from "../../stores/roomsStore.js";
   import { furniture } from "../../stores/furnitureStore.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
@@ -35,39 +36,11 @@
     if (projectId) {
       socket.emit("client-joins-project", { projectId });
 
-      socket.on("server-sends-room", (newRoom) => {
-        rooms.set([...$rooms, newRoom]);
-      });
-
-      socket.on("server-sends-furniture", (newFurniture) => {
-        furniture.set([...$furniture, newFurniture]);
-      });
+      setUpSocketListeners();
 
       socket.on("server-sends-updated-project", (updatedProject) => {
         project = updatedProject;
         projectTitleInput = updatedProject.title;
-      });
-
-      socket.on("server-sends-updated-room", (updatedRoom) => {
-        rooms.set($rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room)));
-      });
-
-      socket.on("server-sends-updated-furniture", (updatedFurniture) => {
-        furniture.set($furniture.map((item) => (item.id === updatedFurniture.id ? updatedFurniture : item)));
-      });
-
-      socket.on("server-sends-deleted-room", (deletedRoomId) => {
-        rooms.set($rooms.filter((room) => room.id !== deletedRoomId));
-        if (selectedRoomId === deletedRoomId) {
-          deselect();
-        }
-      });
-
-      socket.on("server-sends-deleted-furniture", (deletedFurnitureId) => {
-        furniture.set($furniture.filter((item) => item.id !== deletedFurnitureId));
-        if (selectedFurnitureId === deletedFurnitureId) {
-          deselect();
-        }
       });
     }
 
@@ -245,7 +218,7 @@
       <span>Snap to grid</span>
     </div>
 
-    {#if selectedRoomId}
+    {#if $rooms.find((room) => room.id === selectedRoomId)}
       <SelectionPanel
         bind:itemTitleInput
         bind:lengthInput
@@ -257,7 +230,7 @@
         onClose={deselect}
         onDelete={deleteRoom}
       />
-    {:else if selectedFurnitureId}
+    {:else if $furniture.find((item) => item.id === selectedFurnitureId)}
       <SelectionPanel
         bind:itemTitleInput
         bind:lengthInput
