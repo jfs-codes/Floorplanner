@@ -48,6 +48,11 @@
         furniture.push(newFurniture);
       });
 
+      socket.on("server-sends-updated-project", (updatedProject) => {
+        project = updatedProject;
+        projectTitleInput = updatedProject.title;
+      });
+
       socket.on("server-sends-updated-room", (updatedRoom) => {
         rooms = rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room));
       });
@@ -67,7 +72,7 @@
         furniture = furniture.filter((item) => item.id !== deletedFurnitureId);
         if (selectedFurnitureId === deletedFurnitureId) {
           deselect();
-        } 
+        }
       });
     }
 
@@ -214,6 +219,8 @@
     } else {
       project = result.data;
       projectTitleInput = project.title;
+
+      socket.emit("client-updates-project", { projectId, project: result.data });
     }
   }
 

@@ -37,6 +37,10 @@ export function setUpSockets(io) {
       socket.to("project-" + data.projectId).emit("server-sends-updated-furniture", data.furniture);
     });
 
+    socket.on("client-updates-project", (data) => {
+        socket.to("project-" + data.projectId).emit("server-sends-updated-project", data.project);
+    })
+
     socket.on("client-deletes-room", (data) => {
       socket.to("project-" + data.projectId).emit("server-sends-deleted-room", data.id);
     });
