@@ -1,10 +1,10 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner, isRoomInProject } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectMember, isRoomInProject } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.use("/api/projects/:projectId/rooms", isLoggedIn, isProjectOwner);
+router.use("/api/projects/:projectId/rooms", isLoggedIn, isProjectMember);
 
 router.get("/api/projects/:projectId/rooms", (req, res) => {
   const rooms = db.prepare("SELECT * FROM rooms WHERE project_id = ?;").all(req.params.projectId);

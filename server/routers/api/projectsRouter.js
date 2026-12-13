@@ -1,18 +1,24 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectOwner, isProjectMember } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
 router.use("/api/projects", isLoggedIn);
 
 router.get("/api/projects", (req, res) => {
-  const projects = db.prepare("SELECT * FROM projects WHERE owner_id = ?;").all(req.session.userId);
+  const ownProjects = db.prepare("SELECT * FROM projects WHERE owner_id = ?;").all(req.session.userId);
 
-  res.send({ data: projects });
+  const sharedProject = db
+    .prepare(
+      "SELECT projects.* FROM projects JOIN projects_shared ON projects.id = projects_shared.project_id WHERE projects_shared.user_id = ?;",
+    )
+    .all(req.session.userId);
+
+  res.send({ data: [...ownProjects, ...sharedProject] });
 });
 
-router.get("/api/projects/:projectId", isProjectOwner, (req, res) => {
+router.get("/api/projects/:projectId", isProjectMember, (req, res) => {
   res.send({ data: req.project });
 });
 
@@ -32,7 +38,7 @@ router.post("/api/projects", (req, res) => {
   res.send({ data: project });
 });
 
-router.patch("/api/projects/:projectId", isProjectOwner, (req, res) => {
+router.patch("/api/projects/:projectId", isProjectMember, (req, res) => {
   const { title } = req.body || {};
 
   const newTitle = title || req.project.title;

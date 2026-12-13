@@ -1,10 +1,10 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
-import { isLoggedIn, isProjectOwner } from "../../middleware/authMiddleware.js";
+import { isLoggedIn, isProjectMember } from "../../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.use("/api/projects/:projectId/collaborators", isLoggedIn, isProjectOwner);
+router.use("/api/projects/:projectId/collaborators", isLoggedIn, isProjectMember);
 
 router.post("/api/projects/:projectId/collaborators", (req, res) => {
   const { email } = req.body || {};
