@@ -1,8 +1,10 @@
 <script>
   import { onMount } from "svelte";
+  import io from "socket.io-client";
   import { navigate } from "svelte-routing";
   import toast from "svelte-french-toast";
   import "../../assets/css/editor.css";
+  import { BASE_URL } from "../../util/fetch.js";
   import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
@@ -11,6 +13,8 @@
   import SelectionPanel from "../../components/SelectionPanel/SelectionPanel.svelte";
 
   const { projectId } = $props();
+
+  let socket;
 
   let isLoggedIn = $state(false);
 
@@ -31,6 +35,16 @@
   let colorInput = $state("");
 
   onMount(async () => {
+    socket = io(BASE_URL, { withCredentials: true });
+
+    if (projectId) {
+      socket.emit("client-joins-project", { projectId });
+
+      socket.on("server-sends-updated-room", (updatedRoom) => {
+        rooms = rooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room));
+      })
+    }
+
     const sessionResult = await fetchGet("/api/auth/session");
 
     if (sessionResult.data) {
@@ -180,6 +194,8 @@
       toast.error(result.errorMessage);
     } else {
       rooms = rooms.map((room) => (room.id === id ? result.data : room));
+
+      socket.emit("client-updates-room", { projectId, room: result.data });
     }
   }
 
@@ -212,6 +228,8 @@
       toast.error(result.errorMessage);
     } else {
       rooms = rooms.map((room) => (room.id === id ? result.data : room));
+
+      socket.emit("client-updates-room", { projectId, room: result.data });
     }
   }
 
@@ -250,6 +268,8 @@
       toast.error(result.errorMessage);
     } else {
       rooms = rooms.map((room) => (room.id === id ? result.data : room));
+
+      socket.emit("client-updates-room", { projectId, room: result.data });
     }
   }
 
@@ -276,6 +296,8 @@
       toast.error(result.errorMessage);
     } else {
       rooms = rooms.map((room) => (room.id === id ? result.data : room));
+
+      socket.emit("client-updates-room", { projectId, room: result.data });
     }
   }
 
@@ -370,6 +392,7 @@
         bind:itemTitleInput
         bind:lengthInput
         bind:widthInput
+        bind:colorInput
         item={rooms.find((room) => room.id === selectedRoomId)}
         onPreviewTitle={previewRoomTitle}
         onRename={renameRoom}
@@ -385,6 +408,7 @@
         bind:itemTitleInput
         bind:lengthInput
         bind:widthInput
+        bind:colorInput
         item={furniture.find((item) => item.id === selectedFurnitureId)}
         onSavePreset={savePreset}
         onPreviewTitle={previewFurnitureTitle}

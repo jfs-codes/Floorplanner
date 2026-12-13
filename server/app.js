@@ -4,6 +4,7 @@ import cors from "cors";
 import http from "http";
 import session from "express-session";
 import { Server } from "socket.io";
+import { setUpSockets } from "./util/socketUtil.js";
 import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
 import roomsRouter from "./routers/api/roomsRouter.js";
@@ -42,12 +43,7 @@ const io = new Server(server, { cors: { origin: "http://localhost:5173", credent
 
 io.engine.use(sessionMiddleware);
 
-io.on("connection", (socket) => {
-  console.log("Connected to socket " + socket.id);
-  socket.on("disconnect", () => {
-    console.log("Socket disconnected", socket.id);
-  });
-});
+setUpSockets(io);
 
 const PORT = process.env.PORT || 8080;
 

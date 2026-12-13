@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+export const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export async function fetchGet(endpoint) {
   const response = await fetch(BASE_URL + endpoint, {

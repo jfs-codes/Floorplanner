@@ -25,7 +25,7 @@
   <input
     class="title-input"
     bind:value={itemTitleInput}
-    oninput={() => onPreviewTitle(item.id, ietmTitleInput)}
+    oninput={() => onPreviewTitle(item.id, itemTitleInput)}
     onchange={() => onRename(item.id, itemTitleInput)}
   />
 
