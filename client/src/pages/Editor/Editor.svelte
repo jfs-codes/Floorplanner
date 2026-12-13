@@ -4,8 +4,9 @@
   import toast from "svelte-french-toast";
   import "../../assets/css/editor.css";
   import { socket } from "../../util/socket.js";
-  import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
+  import { fetchGet, fetchPatch, fetchPost } from "../../util/fetch.js";
   import { rooms } from "../../stores/roomsStore.js";
+  import { furniture } from "../../stores/furnitureStore.js";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
@@ -17,7 +18,6 @@
   let isLoggedIn = $state(false);
 
   let project = $state({});
-  let furniture = $state([]);
 
   let isCatalogOpen = $state(false);
   let isSnapping = $state(true);
@@ -40,7 +40,7 @@
       });
 
       socket.on("server-sends-furniture", (newFurniture) => {
-        furniture.push(newFurniture);
+        furniture.set([...$furniture, newFurniture]);
       });
 
       socket.on("server-sends-updated-project", (updatedProject) => {
@@ -53,7 +53,7 @@
       });
 
       socket.on("server-sends-updated-furniture", (updatedFurniture) => {
-        furniture = furniture.map((item) => (item.id === updatedFurniture.id ? updatedFurniture : item));
+        furniture.set($furniture.map((item) => (item.id === updatedFurniture.id ? updatedFurniture : item)));
       });
 
       socket.on("server-sends-deleted-room", (deletedRoomId) => {
@@ -64,7 +64,7 @@
       });
 
       socket.on("server-sends-deleted-furniture", (deletedFurnitureId) => {
-        furniture = furniture.filter((item) => item.id !== deletedFurnitureId);
+        furniture.set($furniture.filter((item) => item.id !== deletedFurnitureId));
         if (selectedFurnitureId === deletedFurnitureId) {
           deselect();
         }
@@ -80,11 +80,10 @@
     if (projectId) {
       const projectResult = await fetchGet(`/api/projects/${projectId}`);
       await rooms.load(projectId);
-      const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
+      await furniture.load(projectId);
 
       project = projectResult.data;
       projectTitleInput = project.title;
-      furniture = furnitureResult.data;
     }
   });
 
@@ -103,7 +102,7 @@
     selectedFurnitureId = id;
     selectedRoomId = null;
 
-    const foundFurniture = furniture.find((item) => item.id === selectedFurnitureId);
+    const foundFurniture = $furniture.find((item) => item.id === selectedFurnitureId);
     itemTitleInput = foundFurniture.title;
     lengthInput = foundFurniture.length;
     widthInput = foundFurniture.width;
@@ -158,16 +157,7 @@
       }
       return;
     }
-
-    const result = await fetchPost(`/api/projects/${projectId}/furniture`, { preset_id: presetId });
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture.push(result.data);
-
-      socket.emit("client-adds-furniture", { projectId, furniture: result.data });
-    }
+    furniture.add(presetId);
   }
 
   async function savePreset(item) {
@@ -209,38 +199,13 @@
     }
   }
 
-  async function updateFurniture(id, changes) {
-    const result = await fetchPatch(`/api/projects/${projectId}/furniture/${id}`, changes);
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.map((item) => (item.id === id ? result.data : item));
-
-      socket.emit("client-updates-furniture", { projectId, furniture: result.data });
-    }
-  }
-
-  function previewFurniture(id, changes) {
-    furniture = furniture.map((item) => (item.id === id ? { ...item, ...changes } : item));
-  }
-
   async function deleteRoom(id) {
     await rooms.remove(id);
     selectedRoomId = null;
   }
 
   async function deleteFurniture(id) {
-    const result = await fetchDelete(`/api/projects/${projectId}/furniture/${id}`);
-
-    if (!result.data) {
-      toast.error(result.errorMessage);
-    } else {
-      furniture = furniture.filter((item) => item.id !== id);
-      toast.success("Furniture deleted");
-
-      socket.emit("client-deletes-furniture", { projectId, id });
-    }
+    await furniture.remove(id);
     selectedFurnitureId = null;
   }
 
@@ -298,25 +263,25 @@
         bind:lengthInput
         bind:widthInput
         bind:colorInput
-        item={furniture.find((item) => item.id === selectedFurnitureId)}
+        item={$furniture.find((item) => item.id === selectedFurnitureId)}
         isFurniture={true}
         onSavePreset={savePreset}
-        onPreview={previewFurniture}
-        onUpdate={updateFurniture}
+        onPreview={furniture.preview}
+        onUpdate={furniture.edit}
         onClose={deselect}
         onDelete={deleteFurniture}
       />
     {/if}
     <Floorplan
       rooms={$rooms}
-      {furniture}
+      furniture={$furniture}
       {selectedRoomId}
       {selectedFurnitureId}
       {isSnapping}
       onSelectRoom={selectRoom}
       onSelectFurniture={selectFurniture}
       onMoveRoom={rooms.edit}
-      onMoveFurniture={updateFurniture}
+      onMoveFurniture={furniture.edit}
       onDeselect={deselect}
     />
   </main>

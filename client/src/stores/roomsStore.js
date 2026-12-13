@@ -1,7 +1,7 @@
 import { writable } from "svelte/store";
 import toast from "svelte-french-toast";
 import { socket } from "../util/socket.js";
-import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../util/fetch.js";
+import { fetchGet, fetchPost, fetchPatch, fetchDelete } from "../util/fetch.js";
 
 function roomsCustomStore() {
   const { subscribe, set, update } = writable([]);
