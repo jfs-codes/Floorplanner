@@ -4,7 +4,7 @@
 
   let {
     item,
-    titleInput = $bindable(),
+    itemTitleInput = $bindable(),
     lengthInput = $bindable(),
     widthInput = $bindable(),
     colorInput = $bindable(),
@@ -24,9 +24,9 @@
 <div class="selection-panel">
   <input
     class="title-input"
-    bind:value={titleInput}
-    oninput={() => onPreviewTitle(item.id, titleInput)}
-    onchange={() => onRename(item.id, titleInput)}
+    bind:value={itemTitleInput}
+    oninput={() => onPreviewTitle(item.id, ietmTitleInput)}
+    onchange={() => onRename(item.id, itemTitleInput)}
   />
 
   <label>

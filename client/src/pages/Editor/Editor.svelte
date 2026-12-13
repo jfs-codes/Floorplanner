@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { navigate } from "svelte-routing";
   import toast from "svelte-french-toast";
   import "../../assets/css/editor.css";
   import { fetchGet, fetchPatch, fetchPost, fetchDelete } from "../../util/fetch.js";
@@ -23,7 +24,8 @@
   let selectedRoomId = $state(null);
   let selectedFurnitureId = $state(null);
 
-  let titleInput = $state("");
+  let projectTitleInput = $state("");
+  let itemTitleInput = $state("");
   let lengthInput = $state(0);
   let widthInput = $state(0);
   let colorInput = $state("");
@@ -41,12 +43,65 @@
       const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
 
       project = projectResult.data;
+      projectTitleInput = project.title;
       rooms = roomResult.data;
       furniture = furnitureResult.data;
     }
   });
 
+  function selectRoom(id) {
+    selectedRoomId = id;
+    selectedFurnitureId = null;
+
+    const foundRoom = rooms.find((room) => room.id === selectedRoomId);
+    itemTitleInput = foundRoom.title;
+    lengthInput = foundRoom.length;
+    widthInput = foundRoom.width;
+    colorInput = foundRoom.color;
+  }
+
+  function selectFurniture(id) {
+    selectedFurnitureId = id;
+    selectedRoomId = null;
+
+    const foundFurniture = furniture.find((item) => item.id === selectedFurnitureId);
+    itemTitleInput = foundFurniture.title;
+    lengthInput = foundFurniture.length;
+    widthInput = foundFurniture.width;
+    colorInput = foundFurniture.color;
+  }
+
+  function deselect() {
+    selectedRoomId = null;
+    selectedFurnitureId = null;
+  }
+
+  async function createProject() {
+    const result = await fetchPost(`/api/projects`, { title: projectTitleInput });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      return result.data;
+    }
+  }
+
   async function addRoom() {
+    if (!projectId) {
+      const newProject = await createProject();
+
+      if (!newProject) return;
+
+      const result = await fetchPost(`/api/projects/${newProject.id}/rooms`, {});
+
+      if (!result.data) {
+        toast.error(result.errorMessage);
+      } else {
+        navigate(`/projects/${newProject.id}`);
+      }
+      return;
+    }
+
     const result = await fetchPost(`/api/projects/${projectId}/rooms`, {});
 
     if (!result.data) {
@@ -57,6 +112,21 @@
   }
 
   async function addFurniture(presetId) {
+    if (!projectId) {
+      const newProject = await createProject();
+
+      if (!newProject) return;
+
+      const result = await fetchPost(`/api/projects/${newProject.id}/furniture`, { preset_id: presetId });
+
+      if (!result.data) {
+        toast.error(result.errorMessage);
+      } else {
+        navigate(`/projects/${newProject.id}`);
+      }
+      return;
+    }
+
     const result = await fetchPost(`/api/projects/${projectId}/furniture`, { preset_id: presetId });
 
     if (!result.data) {
@@ -82,31 +152,25 @@
     }
   }
 
-  function selectRoom(id) {
-    selectedRoomId = id;
-    selectedFurnitureId = null;
+  async function renameProject() {
+    if (!projectId) {
+      const newProject = await createProject();
 
-    const foundRoom = rooms.find((room) => room.id === selectedRoomId);
-    titleInput = foundRoom.title;
-    lengthInput = foundRoom.length;
-    widthInput = foundRoom.width;
-    colorInput = foundRoom.color;
-  }
+      if (!newProject) return;
 
-  function selectFurniture(id) {
-    selectedFurnitureId = id;
-    selectedRoomId = null;
+      navigate(`/projects/${newProject.id}`);
 
-    const foundFurniture = furniture.find((item) => item.id === selectedFurnitureId);
-    titleInput = foundFurniture.title;
-    lengthInput = foundFurniture.length;
-    widthInput = foundFurniture.width;
-    colorInput = foundFurniture.color;
-  }
+      return;
+    }
 
-  function deselect() {
-    selectedRoomId = null;
-    selectedFurnitureId = null;
+    const result = await fetchPatch(`/api/projects/${projectId}`, { title: projectTitleInput });
+
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      project = result.data;
+      projectTitleInput = project.title;
+    }
   }
 
   async function moveRoom(id, x, y) {
@@ -273,37 +337,37 @@
 <div class="editor">
   <Header {isLoggedIn} />
 
-  {#if projectId}
-    <aside class="catalog-sidebar" class:open={isCatalogOpen}>
-      {#if isCatalogOpen}
-        <button onclick={toggleCatalog}>X</button>
-        <FurnitureCatalog onPick={addFurniture} />
-      {:else}
-        <button class="catalog-button" onclick={toggleCatalog}>Catalog</button>
-      {/if}
-    </aside>
-
-    <button class="add-room-button" onclick={addRoom}>+ Add room</button>
-  {/if}
-  <main class="editor-main">
-    {#if projectId}
-      <h1 class="project-title">{project.title}</h1>
-
-      <div class="snap-toggle">
-        <label class="switch">
-          <input type="checkbox" bind:checked={isSnapping} />
-          <span class="slider"></span>
-        </label>
-
-        <span>Snap to grid</span>
-      </div>
+  <aside class="catalog-sidebar" class:open={isCatalogOpen}>
+    {#if isCatalogOpen}
+      <button onclick={toggleCatalog}>X</button>
+      <FurnitureCatalog onPick={addFurniture} />
     {:else}
-      <h1 class="project-title">New Project</h1>
+      <button class="catalog-button" onclick={toggleCatalog}>Catalog</button>
     {/if}
+  </aside>
+
+  <button class="add-room-button" onclick={addRoom}>+ Add room</button>
+
+  <main class="editor-main">
+    <input
+      class="project-title"
+      bind:value={projectTitleInput}
+      onchange={renameProject}
+      placeholder="Untitled project"
+    />
+
+    <div class="snap-toggle">
+      <label class="switch">
+        <input type="checkbox" bind:checked={isSnapping} />
+        <span class="slider"></span>
+      </label>
+
+      <span>Snap to grid</span>
+    </div>
 
     {#if selectedRoomId}
       <SelectionPanel
-        bind:titleInput
+        bind:itemTitleInput
         bind:lengthInput
         bind:widthInput
         item={rooms.find((room) => room.id === selectedRoomId)}
@@ -318,7 +382,7 @@
       />
     {:else if selectedFurnitureId}
       <SelectionPanel
-        bind:titleInput
+        bind:itemTitleInput
         bind:lengthInput
         bind:widthInput
         item={furniture.find((item) => item.id === selectedFurnitureId)}
@@ -350,6 +414,5 @@
 </div>
 
 {#if isLoggedIn}
-  <h2>My Projects</h2>
   <ProjectList />
 {/if}
