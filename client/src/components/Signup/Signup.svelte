@@ -1,5 +1,6 @@
 <script>
   import toast from "svelte-french-toast";
+  import { Link } from "svelte-routing";
   import { fetchPost } from "../../util/fetch.js";
 
   const { onFlip } = $props();
@@ -35,6 +36,7 @@
     <input type="password" id="signup-password" placeholder="********" bind:value={password} />
 
     <button class="button">Sign up</button>
+    <p>By signing up you accept our <Link to="/privacy">privacy policy</Link></p>
   </fieldset>
 
   <button type="button" class="flip-button" onclick={onFlip}>Already have an account? Log in</button>
