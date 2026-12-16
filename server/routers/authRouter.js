@@ -33,8 +33,8 @@ router.post("/api/auth/signup", async (req, res) => {
 
   try {
     await sendWelcomeEmail(email);
-  } catch (error) {
-    console.log(error);
+  } catch {
+    return res.send({ data: { email }, errorMessage: "Welcome email couldn't be sent" });
   }
 
   res.send({ data: { email } });

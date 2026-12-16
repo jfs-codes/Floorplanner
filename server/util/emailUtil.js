@@ -1,24 +1,20 @@
 import nodemailer from "nodemailer";
 
-const testAccount = await nodemailer.createTestAccount();
-
 const transporter = nodemailer.createTransport({
   host: "smtp.ethereal.email",
   port: 587,
   secure: false,
   auth: {
-    user: testAccount.user,
-    pass: testAccount.pass,
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASSWORD,
   },
 });
 
 export async function sendWelcomeEmail(email) {
   const info = await transporter.sendMail({
-    from: '"Floorplanner" <noreply@floorplanner.com>',
+    from: '"Floorplanner" <noreply@floorplanner.example>',
     to: email,
     subject: "Welcome!",
     text: "Welcome to Floorplanner! Your account has been created",
   });
-
-  console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
 }

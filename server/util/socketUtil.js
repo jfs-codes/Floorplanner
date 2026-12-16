@@ -8,9 +8,7 @@ export function setUpSockets(io) {
   io.on("connection", (socket) => {
     let userEmail;
 
-    console.log("Connected to socket " + socket.id);
     socket.on("disconnect", () => {
-      console.log("Socket disconnected", socket.id);
     });
     socket.on("client-joins-project", (data) => {
       const session = socket.request.session;
@@ -34,7 +32,6 @@ export function setUpSockets(io) {
       userEmail = user.email;
 
       socket.join("project-" + data.projectId);
-      console.log(socket.id, "joined project", data.projectId);
     });
 
     socket.on("client-adds-room", (data) => {
