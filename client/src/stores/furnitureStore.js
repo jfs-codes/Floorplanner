@@ -17,7 +17,7 @@ function furnitureCustomStore() {
       currentProjectId = projectId;
       const furnitureResult = await fetchGet(`/api/projects/${projectId}/furniture`);
 
-      if (!furnitureResult) return;
+      if (!furnitureResult.data) return;
 
       set(furnitureResult.data);
     },

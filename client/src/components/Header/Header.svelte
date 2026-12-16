@@ -3,27 +3,17 @@
   import "../../assets/css/header.css";
   import { fetchPost } from "../../util/fetch.js";
 
-  const { isLoggedIn } = $props();
-
   async function logout() {
     await fetchPost("/api/auth/logout");
-    location.href = "/";
+    location.href = "/login";
   }
 
-  function login() {
-    navigate("/login");
-  }
-
-  function account(){
+  function account() {
     navigate("/account");
   }
 </script>
 
 <div class="header">
-  {#if isLoggedIn}
-    <button onclick={logout}>Log out</button>
-    <button onclick={account}>Account</button>
-  {:else}
-    <button onclick={login}>Log in</button>
-  {/if}
+  <button onclick={logout}>Log out</button>
+  <button onclick={account}>Account</button>
 </div>

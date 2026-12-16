@@ -16,8 +16,6 @@
 
   const { projectId } = $props();
 
-  let isLoggedIn = $state(false);
-
   let project = $state({});
 
   let isSharing = $state(false);
@@ -36,28 +34,19 @@
   let colorInput = $state("");
 
   onMount(async () => {
-    if (projectId) {
-      socket.emit("client-joins-project", { projectId });
-
-      setUpSocketListeners();
-
-      socket.on("server-sends-updated-project", (updatedProject) => {
-        project = updatedProject;
-        projectTitleInput = updatedProject.title;
-      });
-    }
-
     const sessionResult = await fetchGet("/api/auth/session");
 
-    if (sessionResult.data) {
-      isLoggedIn = true;
+    if (!sessionResult.data) {
+      navigate("/login");
+      return;
     }
 
     if (projectId) {
       const projectResult = await fetchGet(`/api/projects/${projectId}`);
 
       if (!projectResult.data) {
-        toast.error(result.errorMessage);
+        toast.error(projectResult.errorMessage);
+        navigate("/");
         return;
       }
 
@@ -66,6 +55,15 @@
 
       await rooms.load(projectId);
       await furniture.load(projectId);
+
+      socket.emit("client-joins-project", { projectId });
+
+      setUpSocketListeners();
+
+      socket.on("server-sends-updated-project", (updatedProject) => {
+        project = updatedProject;
+        projectTitleInput = updatedProject.title;
+      });
     }
   });
 
@@ -214,7 +212,7 @@
 </script>
 
 <div class="editor">
-  <Header {isLoggedIn} />
+  <Header />
 
   {#if projectId}
     <button class="sharing-button" onclick={toggleSharing}><img src="/icons/share.svg" alt="" />Share</button>
@@ -298,6 +296,4 @@
   </main>
 </div>
 
-{#if isLoggedIn}
-  <ProjectList />
-{/if}
+<ProjectList />
