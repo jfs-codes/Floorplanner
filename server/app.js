@@ -5,6 +5,7 @@ import http from "http";
 import session from "express-session";
 import { Server } from "socket.io";
 import { setUpSockets } from "./util/socketUtil.js";
+import { generalLimiter, authLimiter } from "./middleware/rateLimitMiddleware.js";
 import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
 import roomsRouter from "./routers/api/roomsRouter.js";
@@ -32,12 +33,20 @@ const sessionMiddleware = session({
 
 app.use(sessionMiddleware);
 
+app.use(generalLimiter);
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/signup", authLimiter);
+
 app.use(authRouter);
 app.use(projectsRouter);
 app.use(roomsRouter);
 app.use(furnitureRouter);
 app.use(furniturePresetsRouter);
 app.use(collaboratorsRouter);
+
+app.all("/{*splat}", (req, res) => {
+  res.status(404).send({ errorMessage: "The route doesn't exist" });
+});
 
 const server = http.createServer(app);
 
