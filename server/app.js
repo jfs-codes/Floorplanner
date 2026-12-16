@@ -4,6 +4,7 @@ import cors from "cors";
 import http from "http";
 import session from "express-session";
 import { Server } from "socket.io";
+import helmet from "helmet";
 import { setUpSockets } from "./util/socketUtil.js";
 import { generalLimiter, authLimiter } from "./middleware/rateLimitMiddleware.js";
 import authRouter from "./routers/authRouter.js";
@@ -14,6 +15,8 @@ import furniturePresetsRouter from "./routers/api/furniturePresetsRouter.js";
 import collaboratorsRouter from "./routers/api/collaboratorsRouter.js";
 
 const app = express();
+
+app.use(helmet());
 
 app.use(express.json());
 
