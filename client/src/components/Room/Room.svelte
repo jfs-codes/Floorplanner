@@ -1,9 +1,8 @@
 <script>
-  import { SCALE } from "../../util/scale.js";
   import { snapToGrid } from "../../util/grid.js";
   import "../../assets/css/room.css";
 
-  const { room, isSnapping, onMove, onSelect, isSelected } = $props();
+  const { room, scale, isSnapping, onMove, onSelect, isSelected } = $props();
 
   let isDragging = $state(false);
   let startMouseX = 0;
@@ -22,8 +21,8 @@
 
   function drag(event) {
     if (isDragging) {
-      offsetX = (event.clientX - startMouseX) / SCALE;
-      offsetY = (event.clientY - startMouseY) / SCALE;
+      offsetX = (event.clientX - startMouseX) / scale;
+      offsetY = (event.clientY - startMouseY) / scale;
     }
   }
 
@@ -49,8 +48,8 @@
   class:dragging={isDragging}
   role="button"
   tabindex="0"
-  style="left: {(room.x_position + offsetX) * SCALE}px; top: {(room.y_position + offsetY) *
-    SCALE}px; width: {room.width * SCALE}px; height: {room.length * SCALE}px; background-color: {room.color}"
+  style="left: {(room.x_position + offsetX) * scale}px; top: {(room.y_position + offsetY) *
+    scale}px; width: {room.width * scale}px; height: {room.length * scale}px; background-color: {room.color}"
   onpointerdown={startDrag}
   onpointermove={drag}
   onpointerup={stopDrag}
