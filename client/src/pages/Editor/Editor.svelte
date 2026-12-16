@@ -8,7 +8,6 @@
   import { setUpSocketListeners } from "../../util/socketListeners.js";
   import { rooms } from "../../stores/roomsStore.js";
   import { furniture } from "../../stores/furnitureStore.js";
-  import ProjectList from "../../components/ProjectList/ProjectList.svelte";
   import Floorplan from "../../components/Floorplan/Floorplan.svelte";
   import Header from "../../components/Header/Header.svelte";
   import FurnitureCatalog from "../../components/FurnitureCatalog/FurnitureCatalog.svelte";

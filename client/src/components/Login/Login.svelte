@@ -26,25 +26,13 @@
 
   <fieldset>
     <label for="login-email">E-mail</label>
-    <input
-      type="email"
-      id="login-email"
-      placeholder="example@example.com"
-      bind:value={email}
-    />
+    <input type="email" id="login-email" placeholder="example@example.com" bind:value={email} />
 
     <label for="login-password">Password</label>
-    <input
-      type="password"
-      id="login-password"
-      placeholder="********"
-      bind:value={password}
-    />
+    <input type="password" id="login-password" placeholder="********" bind:value={password} />
 
     <button class="button">Log in</button>
   </fieldset>
 
-  <button type="button" class="flip-button" onclick={onFlip}
-    >Don't have an account yet? Sign up</button
-  >
+  <button type="button" class="flip-button" onclick={onFlip}>Don't have an account yet? Sign up</button>
 </form>

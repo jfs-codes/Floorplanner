@@ -8,8 +8,6 @@ export function setUpSockets(io) {
   io.on("connection", (socket) => {
     let userEmail;
 
-    socket.on("disconnect", () => {
-    });
     socket.on("client-joins-project", (data) => {
       const session = socket.request.session;
 
@@ -71,15 +69,13 @@ export function setUpSockets(io) {
 
     socket.on("client-moves-cursor", (data) => {
       if (!isInProject(socket, data.projectId)) return;
-      socket
-        .to("project-" + data.projectId)
-        .emit("server-sends-cursor", {
-          socketId: socket.id,
-          userId: socket.request.session.userId,
-          email: userEmail,
-          x: data.x,
-          y: data.y,
-        });
+      socket.to("project-" + data.projectId).emit("server-sends-cursor", {
+        socketId: socket.id,
+        userId: socket.request.session.userId,
+        email: userEmail,
+        x: data.x,
+        y: data.y,
+      });
     });
   });
 }

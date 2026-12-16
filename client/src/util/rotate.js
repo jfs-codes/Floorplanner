@@ -1,3 +1,3 @@
 export function rotate(rotation) {
-    return (rotation + 90) % 360;
+  return (rotation + 90) % 360;
 }

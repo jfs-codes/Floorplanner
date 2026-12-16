@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
 });
 
 export async function sendWelcomeEmail(email) {
-  const info = await transporter.sendMail({
+  await transporter.sendMail({
     from: '"Floorplanner" <noreply@floorplanner.example>',
     to: email,
     subject: "Welcome!",

@@ -10,7 +10,11 @@
   onMount(async () => {
     const result = await fetchGet("/api/furniture-presets");
 
-    presets = result.data;
+    if (!result.data) {
+      toast.error(result.errorMessage);
+    } else {
+      presets = result.data;
+    }
   });
 
   async function deletePreset(id) {
