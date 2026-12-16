@@ -72,4 +72,12 @@ router.post("/api/auth/logout", (req, res) => {
   });
 });
 
+router.delete("/api/auth/account", isLoggedIn, (req, res) => {
+  db.prepare("DELETE FROM users WHERE id = ?;").run(req.session.userId);
+
+  req.session.destroy(() => {
+    res.send({ data: "Account deleted" });
+  });
+});
+
 export default router;
