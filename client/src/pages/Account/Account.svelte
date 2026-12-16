@@ -3,6 +3,7 @@
   import toast from "svelte-french-toast";
   import { navigate } from "svelte-routing";
   import { fetchDelete, fetchGet } from "../../util/fetch.js";
+  import Header from "../../components/Header/Header.svelte";
 
   let email = $state("");
   let showDeleteConfirmation = $state(false);
@@ -30,14 +31,18 @@
   }
 </script>
 
-<h1>Account</h1>
+<Header showLogo={true} />
 
-<p>Logged in as {email}</p>
+<div class="page">
+  <h1>Account</h1>
 
-<button onclick={() => (showDeleteConfirmation = true)}>Delete account</button>
+  <p>Logged in as {email}</p>
 
-{#if showDeleteConfirmation}
-  <p>This permanently deletes your account and projects, including projects you have shared with others.</p>
-  <button onclick={deleteAccount}>Yes, delete my account</button>
-  <button onclick={() => (showDeleteConfirmation = false)}>Cancel</button>
-{/if}
+  <button class="button" onclick={() => (showDeleteConfirmation = true)}>Delete account</button>
+
+  {#if showDeleteConfirmation}
+    <p>This permanently deletes your account and projects, including projects you have shared with others.</p>
+    <button class="button danger-button" onclick={deleteAccount}>Yes, delete my account</button>
+    <button class="button" onclick={() => (showDeleteConfirmation = false)}>Cancel</button>
+  {/if}
+</div>

@@ -19,3 +19,20 @@
 .header button:hover {
   background-color: var(--accent);
 }
+
+.logo {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.logo img {
+  height: 2rem;
+}

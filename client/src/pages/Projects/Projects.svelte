@@ -20,9 +20,14 @@
   }
 </script>
 
-<Header />
-<h1>My projects</h1>
+<Header showLogo={true} />
 
-<button onclick={newProject}>New project</button>
+<div class="page">
+  <div class="page-heading">
+    <h1>My projects</h1>
 
-<ProjectList />
+    <button class="button" onclick={newProject}>New project</button>
+  </div>
+
+  <ProjectList />
+</div>

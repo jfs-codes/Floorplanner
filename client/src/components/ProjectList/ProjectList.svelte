@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import toast from "svelte-french-toast";
+  import "../../assets/css/project-list.css";
   import { fetchGet, fetchDelete } from "../../util/fetch.js";
 
   let projects = $state([]);
@@ -30,8 +31,8 @@
 <ul>
   {#each projects as project (project.id)}
     <li>
-      <button onclick={() => (location.href = `/projects/${project.id}`)}>{project.title}</button>
-      <button onclick={() => deleteProject(project.id)}>Delete</button>
+      <button class="title-button" onclick={() => (location.href = `/projects/${project.id}`)}>{project.title}</button>
+      <button class="delete-button" onclick={() => deleteProject(project.id)}>Delete</button>
     </li>
   {/each}
 </ul>

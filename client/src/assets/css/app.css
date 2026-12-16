@@ -44,3 +44,27 @@ button,
 input {
   font-family: inherit;
 }
+
+.danger-button {
+  background-color: #C0392B;
+  color: var(--primary-text);
+}
+
+.danger-button:hover {
+  background-color: #A93226;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 6rem auto;
+  background-color: var(--surface);
+  border: 0.1rem solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
