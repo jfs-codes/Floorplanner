@@ -17,11 +17,11 @@ router.post("/api/projects/:projectId/rooms", (req, res) => {
     .prepare("SELECT MAX(x_position + width) AS furthest_right_edge FROM rooms WHERE project_id = ?;")
     .get(req.params.projectId);
 
-  const newXPosition = edgeResult.furthest_right_edge ?? 0;
+  const newXPosition = edgeResult.furthest_right_edge ?? 700;
 
   const insertResult = db
     .prepare("INSERT INTO rooms (x_position, y_position, project_id) VALUES (?, ?, ?);")
-    .run(newXPosition, 0, req.params.projectId);
+    .run(newXPosition, 200, req.params.projectId);
 
   const room = db.prepare("SELECT * FROM rooms WHERE id = ?;").get(insertResult.lastInsertRowid);
 

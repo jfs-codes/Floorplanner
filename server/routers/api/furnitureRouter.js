@@ -31,7 +31,7 @@ router.post("/api/projects/:projectId/furniture", (req, res) => {
     .prepare(
       "INSERT INTO furniture (title, color, type, length, width, x_position, y_position, project_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
     )
-    .run(preset.title, preset.color, preset.type, preset.length, preset.width, 0, 0, req.params.projectId);
+    .run(preset.title, preset.color, preset.type, preset.length, preset.width, 700, 200, req.params.projectId);
 
   const furniture = db.prepare("SELECT * FROM furniture WHERE id = ?;").get(insertResult.lastInsertRowid);
 
