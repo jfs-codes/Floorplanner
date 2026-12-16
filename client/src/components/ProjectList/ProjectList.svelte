@@ -4,6 +4,8 @@
   import "../../assets/css/project-list.css";
   import { fetchGet, fetchDelete } from "../../util/fetch.js";
 
+  const { userId } = $props();
+
   let projects = $state([]);
 
   onMount(async () => {
@@ -28,11 +30,15 @@
   }
 </script>
 
-<ul>
+<ul class="project-list">
   {#each projects as project (project.id)}
     <li>
       <button class="title-button" onclick={() => (location.href = `/projects/${project.id}`)}>{project.title}</button>
-      <button class="delete-button" onclick={() => deleteProject(project.id)}>Delete</button>
+      {#if project.owner_id === userId}
+        <button class="delete-button" onclick={() => deleteProject(project.id)}>Delete</button>
+        {:else}
+        <span class="shared-label">Shared with you</span>
+      {/if}
     </li>
   {/each}
 </ul>

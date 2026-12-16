@@ -31,7 +31,7 @@
 </script>
 
 {#if showLogo}
-  <a href="/" class="logo"><img src="favicon.png" alt="" />Floorplanner</a>
+  <a href="/" class="logo"><img src="/favicon.png" alt="" />Floorplanner</a>
 {/if}
 
 {#if isLoggedIn}

@@ -6,12 +6,16 @@
   import Header from "../../components/Header/Header.svelte";
   import ProjectList from "../../components/ProjectList/ProjectList.svelte";
 
+  let userId = $state(null);
+
   onMount(async () => {
     const result = await fetchGet("/api/auth/session");
 
     if (!result.data) {
       toast.error(result.errorMessage);
       navigate("/login");
+    } else {
+      userId = result.data.id;
     }
   });
 
@@ -29,5 +33,5 @@
     <button class="button" onclick={newProject}>New project</button>
   </div>
 
-  <ProjectList />
+  <ProjectList {userId} />
 </div>
