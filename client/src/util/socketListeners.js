@@ -36,4 +36,8 @@ export function setUpSocketListeners() {
       newCursor,
     ]);
   });
+
+  socket.on("server-sends-removed-cursor", (removedSocketId) => {
+    cursors.update((currentCursors) => currentCursors.filter((cursor) => cursor.socketId !== removedSocketId));
+  });
 }

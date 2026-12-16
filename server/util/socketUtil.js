@@ -7,6 +7,12 @@ function isInProject(socket, projectId) {
 export function setUpSockets(io) {
   io.on("connection", (socket) => {
     let userEmail;
+    let currentProjectId;
+
+    socket.on("disconnect", () => {
+      if (!currentProjectId) return;
+      socket.to("project-" + currentProjectId).emit("server-sends-removed-cursor", socket.id);
+    });
 
     socket.on("client-joins-project", (data) => {
       const session = socket.request.session;
@@ -28,6 +34,7 @@ export function setUpSockets(io) {
       const user = db.prepare("SELECT email FROM users WHERE id = ?;").get(session.userId);
 
       userEmail = user.email;
+      currentProjectId = data.projectId;
 
       socket.join("project-" + data.projectId);
     });
