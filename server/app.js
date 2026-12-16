@@ -2,10 +2,10 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import http from "http";
-import session from "express-session";
 import { Server } from "socket.io";
 import helmet from "helmet";
 import { setUpSockets } from "./util/socketUtil.js";
+import { sessionMiddleware } from "./middleware/sessionMiddleware.js";
 import { generalLimiter, authLimiter } from "./middleware/rateLimitMiddleware.js";
 import authRouter from "./routers/authRouter.js";
 import projectsRouter from "./routers/api/projectsRouter.js";
@@ -26,13 +26,6 @@ app.use(
     credentials: true,
   }),
 );
-
-const sessionMiddleware = session({
-  secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false },
-});
 
 app.use(sessionMiddleware);
 
