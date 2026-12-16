@@ -21,6 +21,10 @@ router.post("/api/auth/signup", async (req, res) => {
     return res.status(400).send({ errorMessage: "You must enter both e-mail and password" });
   }
 
+  if (password.length < 8) {
+    return res.status(400).send({ errorMessage: "Password must be at least 8 characters" });
+  }
+
   const existingUser = db.prepare("SELECT * FROM users WHERE email = ?;").get(email);
 
   if (existingUser) {

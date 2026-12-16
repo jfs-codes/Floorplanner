@@ -1,6 +1,7 @@
 import { Router } from "express";
 import db from "../../database/connection.js";
 import { isLoggedIn, isProjectMember, isRoomInProject } from "../../middleware/authMiddleware.js";
+import { isValidItemChange } from "../../middleware/validationMiddleware.js";
 
 const router = Router();
 
@@ -28,7 +29,7 @@ router.post("/api/projects/:projectId/rooms", (req, res) => {
   res.send({ data: room });
 });
 
-router.patch("/api/projects/:projectId/rooms/:roomId", isRoomInProject, (req, res) => {
+router.patch("/api/projects/:projectId/rooms/:roomId", isRoomInProject, isValidItemChange, (req, res) => {
   const { title, color, length, width, x_position, y_position } = req.body || {};
 
   const newTitle = title || req.room.title;
