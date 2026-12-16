@@ -295,5 +295,3 @@
     />
   </main>
 </div>
-
-<ProjectList />

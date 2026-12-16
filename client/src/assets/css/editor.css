@@ -139,7 +139,7 @@ input:checked + .slider:before {
   gap: 0.5rem;
   position: absolute;
   top: 1rem;
-  right: 8.5rem;
+  right: 20rem;
   z-index: 10;
   background-color: var(--surface);
   height: 3.5rem;
