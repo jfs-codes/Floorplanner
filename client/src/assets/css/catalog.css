@@ -1,0 +1,48 @@
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.preset-tile {
+  position: relative;
+  background-color: var(--surface);
+  border: 0.1rem solid var(--border);
+  border-radius: 0.6rem;
+}
+
+.preset-tile:hover {
+  border-color: var(--accent);
+}
+
+.preset-pick {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.preset-pick span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.preset-delete {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.preset-delete:hover {
+  color: #a93226;
+}

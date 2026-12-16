@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import toast from "svelte-french-toast";
   import { fetchGet, fetchDelete } from "../../util/fetch.js";
+  import "../../assets/css/catalog.css";
 
   const { onPick } = $props();
 
@@ -29,9 +30,26 @@
   }
 </script>
 
-{#each presets as preset (preset.id)}
-  <button onclick={() => onPick(preset.id)}>{preset.title}</button>
-  {#if preset.owner_id}
-    <button onclick={() => deletePreset(preset.id)}>Delete</button>
-  {/if}
-{/each}
+<div class="preset-grid">
+  {#each presets.filter((preset) => !preset.owner_id) as preset (preset.id)}
+    <div class="preset-tile">
+      <button class="preset-pick" onclick={() => onPick(preset.id)}>
+        {preset.title}
+        <span>{preset.width} × {preset.length} cm</span>
+      </button>
+    </div>
+  {/each}
+</div>
+
+<h4>My presets</h4>
+<div class="preset-grid">
+  {#each presets.filter((preset) => preset.owner_id) as preset (preset.id)}
+    <div class="preset-tile">
+      <button class="preset-pick" onclick={() => onPick(preset.id)}>
+        {preset.title}
+        <span>{preset.width} × {preset.length} cm</span>
+      </button>
+      <button class="preset-delete" onclick={() => deletePreset(preset.id)}>×</button>
+    </div>
+  {/each}
+</div>

@@ -226,7 +226,10 @@
 
   <aside class="catalog-sidebar" class:open={isCatalogOpen}>
     {#if isCatalogOpen}
-      <button onclick={toggleCatalog}>X</button>
+      <div class="catalog-top-bar">
+        <h3>Furniture</h3>
+        <button onclick={toggleCatalog}>X</button>
+      </div>
       <FurnitureCatalog onPick={addFurniture} />
     {:else}
       <button class="catalog-button" onclick={toggleCatalog}>Catalog</button>
